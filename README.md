@@ -56,7 +56,6 @@ Key Phase 2 capabilities include:
 | 5 | فرح شادي نبيل | `2406241797` | Cart, pricing, checkout and order creation |
 | 6 | كارول سامح فوزي | `2406246330` | Order history/status lifecycle and notifications |
 
-> The task allocation below describes the planned ownership areas. Each member should review and confirm the final contribution summary before submission.
 
 ## Technologies Used
 
@@ -550,8 +549,9 @@ git clone <REPOSITORY_URL>
 cd FESEKAA
 code .
 Copy-Item backend/.env.example backend/.env
+# Edit backend/.env now: set MONGODB_URI and SEED_ADMIN_PASSWORD (8+ characters)
 cd backend
-npm ci
+npm install
 npm run seed
 npm run dev
 ```
@@ -582,8 +582,9 @@ git clone <REPOSITORY_URL>
 cd FESEKAA
 code .
 cp backend/.env.example backend/.env
+# Edit backend/.env: set MONGODB_URI and SEED_ADMIN_PASSWORD (8+ characters)
 cd backend
-npm ci
+npm install
 npm run seed
 npm run dev
 ```
@@ -608,6 +609,24 @@ Create `backend/.env` from `backend/.env.example` on each developer machine. No 
 
 Local MongoDB default: `mongodb://127.0.0.1:27017/fesekaa`. Start MongoDB before `npm run seed`. For Atlas, use the connection string in `MONGODB_URI`; never commit it.
 
+### Create the administrator account (required to test Manage)
+
+The seed script creates/synchronizes the administrator only when `SEED_ADMIN_PASSWORD` is set to a real password with at least 8 characters. The example email is `admin@fesekaa.alex.demo`.
+
+1. Copy `backend/.env.example` to `backend/.env`.
+2. Open `backend/.env` in a text editor.
+3. Set `MONGODB_URI` to a MongoDB database you can access (local MongoDB or your own MongoDB Atlas URI).
+4. Set `SESSION_SECRET` to a long, private random value.
+5. Keep `SEED_ADMIN_EMAIL=admin@fesekaa.alex.demo`, or change it to an email you control.
+6. Replace `SEED_ADMIN_PASSWORD=replace_with_admin_seed_password` with a private password of at least 8 characters. Do not share it or commit the `.env` file.
+7. Save the file, then run the seed command from `backend/`:
+
+```bash
+npm run seed
+```
+
+When the command prints `Admin account synced.`, the admin account has been created or updated. Start the app with `npm run dev`, open `http://localhost:5000`, and sign in using the email and password you set above. The admin role enables the Manage Catalog create/edit/delete actions. If `Admin account synced.` does not appear, check that `SEED_ADMIN_PASSWORD` is not empty or still the example placeholder.
+
 ### Database and health check
 
 Run `npm run seed` from `backend/` after MongoDB is available. The seed script uses `backend/data.js`. Check `http://localhost:5000/api/health`; a connected database should report `ok: true` and `dbConnected: true`.
@@ -630,13 +649,9 @@ Never publish `backend/.env`, database credentials, session secrets, admin passw
 
 `server.js` reads `CORS_ORIGIN` (or the legacy `FRONTEND_URL` fallback), `COOKIE_SAMESITE`, `NODE_ENV`, `PORT`, `MONGODB_URI`, and `SESSION_SECRET`. `seed.js` uses `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`.
 
-## Project Versions
+## Repository Safety
 
-- **FESEKAA_Local_Windows:** local development package retaining the Windows startup helper and project source. The supplied archive did not contain an actual `backend/.env`; local developers create one from the example.
-- **FESEKAA_GitHub_Ready:** safe source package for repository upload. It includes `.env.example`, `.gitignore`, package manifests and lock file; it excludes private environment files and `node_modules`.
-
-Keep the local `.env` file on your own machine only. The repository version should contain `.env.example` and `.gitignore`, not database credentials, session secrets, or admin passwords. If you prepare separate local and GitHub archives, check each archive before sharing to make sure it contains the intended files.
-
+The GitHub-ready project intentionally excludes `backend/.env` and every `node_modules/` directory. Keep your working `.env` file on your own computer; never commit database credentials, session secrets, or admin passwords. The committed `backend/.env.example` is a template only and must be configured before seeding.
 
 ## Project Documentation Files
 

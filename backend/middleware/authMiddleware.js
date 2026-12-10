@@ -37,12 +37,17 @@ async function requireAuth(req, res, next) {
       });
     }
 
+    if (req.user && String(req.user._id) === String(userId)) {
+      return next();
+    }
+
     const user = await User.findById(userId).select("-password");
     if (!user) {
       req.session.userId = null;
       return res.status(401).json({
         ok: false,
-        message: "Session expired or user no longer exists. Please sign in again.",
+        message:
+          "Session expired or user no longer exists. Please sign in again.",
       });
     }
 

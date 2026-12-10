@@ -84,4 +84,7 @@ mealSchema.pre("save", function syncCategories(next) {
   return next();
 });
 
+
+mealSchema.index({ restaurant: 1, createdAt: 1 });
+
 module.exports = mongoose.model("Meal", mealSchema);

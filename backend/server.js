@@ -20,21 +20,26 @@ const notificationRoutes = require("./routes/notificationRoutes");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/fesekaa";
+const MONGODB_URI =
+  process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/fesekaa";
 const isProduction = process.env.NODE_ENV === "production";
 const SESSION_SECRET =
   process.env.SESSION_SECRET ||
   (isProduction ? "" : "fesekaa_dev_session_secret");
 
 if (isProduction && !SESSION_SECRET) {
-  console.error("FATAL: SESSION_SECRET environment variable must be set in production.");
+  console.error(
+    "FATAL: SESSION_SECRET environment variable must be set in production.",
+  );
   process.exit(1);
 }
 
 // Trust reverse proxy headers (Render, Railway, Vercel, Nginx) for HTTPS cookies
 app.set("trust proxy", 1);
 
-const configuredOrigins = String(process.env.CORS_ORIGIN || process.env.FRONTEND_URL || "")
+const configuredOrigins = String(
+  process.env.CORS_ORIGIN || process.env.FRONTEND_URL || "",
+)
   .split(",")
   .map((o) => o.trim())
   .filter(Boolean);
@@ -73,8 +78,12 @@ app.use(cors(corsOptionsDelegate));
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
 
-const requestedSameSite = String(process.env.COOKIE_SAMESITE || "").trim().toLowerCase();
-const useCrossSiteCookies = requestedSameSite === "none" || (isProduction && configuredOrigins.length > 0);
+const requestedSameSite = String(process.env.COOKIE_SAMESITE || "")
+  .trim()
+  .toLowerCase();
+const useCrossSiteCookies =
+  requestedSameSite === "none" ||
+  (isProduction && configuredOrigins.length > 0);
 const cookieOptions = {
   httpOnly: true,
   sameSite: useCrossSiteCookies ? "none" : "lax",
@@ -89,17 +98,29 @@ app.locals.sessionCookieClearOptions = {
   path: cookieOptions.path,
 };
 
+// Static files are served BEFORE the session middleware so images/CSS/JS
+// do not trigger a database lookup on every request (big speed-up).
+const frontendDir = path.join(__dirname, "..", "frontend");
+app.use(express.static(frontendDir));
+
 app.use(
   session({
     name: "fesekaa.sid",
     secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    store: MongoStore.create({
-      mongoUrl: MONGODB_URI,
-      collectionName: "sessions",
-      ttl: 60 * 60 * 24 * 7,
-    }),
+    // Local use: sessions live in server memory (no database trip per request).
+    // Set SESSION_STORE=mongo in .env to store sessions in MongoDB instead.
+    ...(isProduction || process.env.SESSION_STORE === "mongo"
+      ? {
+          store: MongoStore.create({
+            mongoUrl: MONGODB_URI,
+            collectionName: "sessions",
+            ttl: 60 * 60 * 24 * 7,
+            touchAfter: 24 * 3600,
+          }),
+        }
+      : {}),
     cookie: cookieOptions,
   }),
 );
@@ -132,9 +153,7 @@ app.use("/api", (_req, res) => {
   res.status(404).json({ ok: false, message: "API endpoint not found." });
 });
 
-// Serve Phase 1/2 frontend static files
-const frontendDir = path.join(__dirname, "..", "frontend");
-app.use(express.static(frontendDir));
+// Serve Phase 1/2 frontend static files (frontendDir is defined above)
 
 app.get("*", (req, res, next) => {
   if (req.path.startsWith("/api")) return next();
@@ -145,7 +164,9 @@ app.get("*", (req, res, next) => {
 app.use((err, _req, res, _next) => {
   console.error("Server error:", err);
   if (err.name === "CastError") {
-    return res.status(400).json({ ok: false, message: "Invalid resource identifier." });
+    return res
+      .status(400)
+      .json({ ok: false, message: "Invalid resource identifier." });
   }
   if (err.name === "ValidationError") {
     return res.status(400).json({ ok: false, message: err.message });

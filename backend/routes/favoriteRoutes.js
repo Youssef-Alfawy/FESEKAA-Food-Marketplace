@@ -63,15 +63,17 @@ router.post("/", requireAuth, async (req, res, next) => {
     }
 
     if (resolvedType === "restaurant") {
-      const rest = await Restaurant.findById(resolvedId);
+      const [rest, existing] = await Promise.all([
+        Restaurant.findById(resolvedId),
+        Favorite.findOne({
+          user: req.user._id,
+          itemType: "restaurant",
+          restaurant: resolvedId,
+        }),
+      ]);
       if (!rest) {
         return res.status(404).json({ ok: false, message: "Restaurant not found." });
       }
-      const existing = await Favorite.findOne({
-        user: req.user._id,
-        itemType: "restaurant",
-        restaurant: rest._id,
-      });
 
       if (existing && toggle) {
         await Favorite.deleteOne({ _id: existing._id });
@@ -97,16 +99,17 @@ router.post("/", requireAuth, async (req, res, next) => {
       });
     }
 
-    const meal = await Meal.findById(resolvedId);
+    const [meal, existing] = await Promise.all([
+      Meal.findById(resolvedId),
+      Favorite.findOne({
+        user: req.user._id,
+        itemType: "meal",
+        meal: resolvedId,
+      }),
+    ]);
     if (!meal) {
       return res.status(404).json({ ok: false, message: "Meal not found." });
     }
-
-    const existing = await Favorite.findOne({
-      user: req.user._id,
-      itemType: "meal",
-      meal: meal._id,
-    });
 
     if (existing && toggle) {
       await Favorite.deleteOne({ _id: existing._id });
