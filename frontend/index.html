@@ -1,0 +1,2163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFF9F3" />
+    <meta
+      name="description"
+      content="FESEKAA — Explore Alexandria's restaurants, discover meals worth trying, and find your next favorite in one place."
+    />
+    <meta name="color-scheme" content="light" />
+    <!-- Optional override for separated frontend/backend deployments (e.g. https://api.example.com/api) -->
+    <meta name="fesekaa-api-url" content="" />
+
+    <title>FESEKAA</title>
+
+    <script src="./java-script/init.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Old+Standard+TT:wght@400;700&family=Playfair+Display+SC:wght@400;700&family=Raleway:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg" />
+    <link rel="stylesheet" href="./Css/style.css" />
+    <script src="./java-script/entry.js"></script>
+  </head>
+
+  <body>
+    <!-- Splash screen and welcome section - Start -->
+    <div id="fesekaa-splash" class="fesekaa-splash" aria-label="FESEKAA" role="status">
+      <div class="fesekaa-splash-lockup">
+        <svg class="fesekaa-splash-mark" viewBox="0 0 40 40" width="64" height="64" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="var(--accent, #FF6B00)" />
+          <path class="splash-draw-path" d="M15 28.5V12.5C15 11.95 15.45 11.5 16 11.5H26" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="splash-draw-path splash-draw-path-second" d="M15 20.5H23.5" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round"/>
+          <circle class="splash-draw-dot" cx="26" cy="27" r="2.1" fill="#FFE3C6"/>
+        </svg>
+        <span class="fesekaa-splash-wordmark">FESEKAA</span>
+      </div>
+    </div>
+
+    <section
+      id="welcome-screen"
+      data-welcome-motion="true"
+      class="welcome-screen"
+      aria-label="Welcome to FESEKAA"
+    >
+      <header class="welcome-header">
+        <a
+          class="brand welcome-brand"
+          href="#welcome"
+          aria-label="FESEKAA"
+        >
+          <svg
+            class="fesekaa-mark"
+            viewBox="0 0 40 40"
+            width="38"
+            height="38"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="var(--accent, #FF6B00)" />
+            <path
+              d="M15 28.5V12.5C15 11.95 15.45 11.5 16 11.5H26"
+              stroke="#FFFDF9"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M15 20.5H23.5"
+              stroke="#FFFDF9"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            <circle cx="26" cy="27" r="2.1" fill="#FFE3C6" />
+          </svg>
+          <span class="brand-wordmark">FESEKAA</span>
+        </a>
+
+        <div class="welcome-header-controls">
+          <button
+            class="icon-button theme-toggle mode-icon-btn"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Switch to dark mode"
+            title="Switch to dark mode"
+          >
+            <svg
+              class="mode-sun-svg"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              class="mode-moon-svg"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="welcome-stage">
+        <div class="welcome-editorial-panel welcome-motion-copy">
+          <div class="welcome-kicker-row">
+            <span class="welcome-rule" aria-hidden="true"></span>
+            <span class="eyebrow" data-i18n="welcomeEyebrow">
+              ALEXANDRIA’S CURATED FOOD MARKETPLACE
+            </span>
+          </div>
+
+          <h1>
+            <span class="welcome-title-top" data-i18n="welcomeHeadlineTop">Good Food.</span>
+            <span class="welcome-title-accent" data-i18n="welcomeHeadlineAccent">More to Discover.</span>
+          </h1>
+
+          <p class="welcome-lead" data-i18n="welcomeDescription">
+            Explore Alexandria’s restaurants, discover meals worth trying, and find your next favorite in one place.
+          </p>
+
+          <div class="welcome-actions welcome-account-actions">
+            <button class="button button-primary" id="create-account-btn" type="button">
+              <span data-i18n="welcomeCreateAccount">Create Account</span>
+            </button>
+            <button class="button button-outline" id="sign-in-btn" type="button">
+              <span data-i18n="welcomeSignInAction">Sign In</span>
+            </button>
+          </div>
+
+          <div class="welcome-pillars" aria-label="Marketplace highlights">
+            <span><strong>17</strong> <span data-i18n="welcomePillar1">Local Partners</span></span>
+            <span class="pillar-sep" aria-hidden="true">·</span>
+            <span data-i18n="welcomePillar2">Multi-Restaurant Cart</span>
+            <span class="pillar-sep" aria-hidden="true">·</span>
+            <span data-i18n="welcomePillar3">Cash on Delivery</span>
+          </div>
+        </div>
+
+        <!-- Editorial Artistic Gallery using the 4 preserved local Welcome images -->
+        <div class="welcome-gallery-stage welcome-motion-visual">
+          <div class="welcome-arch-backplate" aria-hidden="true"></div>
+          <div class="welcome-gallery-composition">
+            <div class="welcome-arch-frame">
+              <img
+                id="welcome-food-image"
+                src="./images/welcome-slide-1.jpeg"
+                alt="Curated dish from Alexandria’s food scene"
+                fetchpriority="high"
+              />
+              <div class="welcome-frame-scrim" aria-hidden="true"></div>
+              <div class="welcome-floating-pill">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span data-i18n="welcomeGalleryPill">Alexandria · Sporting to El Max</span>
+              </div>
+            </div>
+
+            <div class="welcome-supporting-stack" id="welcome-supporting-stack" aria-hidden="true">
+              <div class="welcome-support-tile welcome-support-tile-lg">
+                <img id="welcome-support-1" src="./images/welcome-slide-2.jpeg" alt="" loading="eager" />
+              </div>
+              <div class="welcome-support-tile welcome-support-tile-sm">
+                <img id="welcome-support-2" src="./images/welcome-slide-3.jpeg" alt="" loading="eager" />
+              </div>
+              <div class="welcome-support-tile welcome-support-tile-sm">
+                <img id="welcome-support-3" src="./images/welcome-slide-4.jpeg" alt="" loading="eager" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- Splash screen and welcome section - End -->
+
+    <!-- Authentication section - Start -->
+    <section
+      id="auth-screen"
+      class="auth-screen"
+      hidden
+      aria-labelledby="auth-title"
+    >
+      <div class="auth-shell">
+        <div class="auth-top-bar">
+          <button class="auth-back" id="auth-back" type="button">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span data-i18n="authBack">Back</span>
+          </button>
+
+          <div class="auth-top-controls">
+            <button
+              class="icon-button theme-toggle mode-icon-btn"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-label="Switch to dark mode"
+              title="Switch to dark mode"
+            >
+              <svg
+                class="mode-sun-svg"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+              <svg
+                class="mode-moon-svg"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <a
+            href="#welcome"
+            class="auth-brand"
+            id="auth-brand-link"
+            aria-label="FESEKAA"
+          >
+            <svg
+              class="fesekaa-mark"
+              viewBox="0 0 40 40"
+              width="38"
+              height="38"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="36" height="36" rx="11" fill="var(--accent, #FF6B00)" />
+              <path
+                d="M15 28.5V12.5C15 11.95 15.45 11.5 16 11.5H26"
+                stroke="#FFFDF9"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M15 20.5H23.5"
+                stroke="#FFFDF9"
+                stroke-width="3.2"
+                stroke-linecap="round"
+              />
+              <circle cx="26" cy="27" r="2.1" fill="#FFE3C6" />
+            </svg>
+            <span class="brand-wordmark">FESEKAA</span>
+          </a>
+
+          <div class="auth-heading">
+            <span class="section-eyebrow" id="auth-eyebrow">
+              YOUR NEXT FAVOURITE IS CLOSER
+            </span>
+            <h1 id="auth-title">Become Part of FESEKAA</h1>
+            <p id="auth-subtitle">
+              Join FESEKAA and discover your favorite food across Alexandria.
+            </p>
+            <p class="form-required-note" id="auth-required-note" data-i18n="authRequiredNote">
+              Fields marked with * are required.
+            </p>
+          </div>
+
+          <form id="auth-form" novalidate>
+            <!-- Separate Required First Name & Last Name for Signup -->
+            <div class="auth-name-grid" id="auth-name-grid">
+              <label class="auth-field" id="auth-first-name-field" for="auth-first-name">
+                <span class="field-label-row">
+                  <span data-i18n="signupFirstNameLabel">First Name</span>
+                  <span class="required-mark" aria-hidden="true">*</span>
+                </span>
+                <input
+                  id="auth-first-name"
+                  name="firstName"
+                  required
+                  minlength="3"
+                  maxlength="40"
+                  type="text"
+                  autocomplete="given-name"
+                  placeholder="Enter your first name"
+                  aria-describedby="auth-first-name-error"
+                />
+                <span class="field-error-text" id="auth-first-name-error" hidden></span>
+              </label>
+
+              <label class="auth-field" id="auth-last-name-field" for="auth-last-name">
+                <span class="field-label-row">
+                  <span data-i18n="signupLastNameLabel">Last Name</span>
+                  <span class="required-mark" aria-hidden="true">*</span>
+                </span>
+                <input
+                  id="auth-last-name"
+                  name="lastName"
+                  required
+                  minlength="3"
+                  maxlength="40"
+                  type="text"
+                  autocomplete="family-name"
+                  placeholder="Enter your last name"
+                  aria-describedby="auth-last-name-error"
+                />
+                <span class="field-error-text" id="auth-last-name-error" hidden></span>
+              </label>
+            </div>
+
+            <label class="auth-field" id="auth-email-field" for="auth-email">
+              <span class="field-label-row">
+                <span id="auth-email-label">Email Address</span>
+                <span class="required-mark" aria-hidden="true">*</span>
+              </span>
+              <input
+                id="auth-email"
+                name="email"
+                type="email"
+                dir="ltr"
+                autocomplete="email"
+                placeholder="Enter your email address"
+                required
+                aria-describedby="auth-email-error"
+              />
+              <span class="field-error-text" id="auth-email-error" hidden></span>
+            </label>
+
+            <label class="auth-field" id="auth-phone-field" for="auth-phone">
+              <span class="field-label-row">
+                <span data-i18n="signupPhoneLabel">Phone Number (Egyptian Mobile)</span>
+                <span class="required-mark" aria-hidden="true">*</span>
+              </span>
+              <input
+                id="auth-phone"
+                name="phone"
+                required
+                type="tel"
+                dir="ltr"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder="01*********"
+                aria-describedby="auth-phone-error"
+              />
+              <span class="field-error-text" id="auth-phone-error" hidden></span>
+            </label>
+
+            <label
+              class="auth-field"
+              id="auth-password-field"
+              for="auth-password"
+            >
+              <span class="field-label-row">
+                <span id="auth-password-label">Password</span>
+                <span class="required-mark" aria-hidden="true">*</span>
+              </span>
+              <span class="password-wrap">
+                <input
+                  id="auth-password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  placeholder="At least 8 characters"
+                  required
+                  aria-describedby="auth-password-error"
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  id="password-toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+              </span>
+              <span
+                class="field-error-text"
+                id="auth-password-error"
+                hidden
+              ></span>
+            </label>
+
+            <label
+              class="auth-field"
+              id="auth-confirm-password-field"
+              for="auth-confirm-password"
+            >
+              <span class="field-label-row">
+                <span data-i18n="signupConfirmLabel">Confirm Password</span>
+                <span class="required-mark" aria-hidden="true">*</span>
+              </span>
+              <span class="password-wrap">
+                <input
+                  id="auth-confirm-password"
+                  name="confirmPassword"
+                  required
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  placeholder="Re-enter your password"
+                  aria-describedby="auth-confirm-password-error"
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  id="confirm-password-toggle"
+                  aria-label="Show confirm password"
+                  aria-pressed="false"
+                >
+                  <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+              </span>
+              <span
+                class="field-error-text"
+                id="auth-confirm-password-error"
+                hidden
+              ></span>
+            </label>
+
+            <fieldset
+              class="avatar-picker"
+              id="avatar-picker"
+              aria-describedby="auth-avatar-error"
+            >
+              <legend>
+                <span data-i18n="signupAvatarLegend">Choose Your Avatar</span>
+                <span class="required-mark" aria-hidden="true">*</span>
+              </legend>
+              <p class="field-hint" data-i18n="signupAvatarHint">
+                Select one avatar to complete your profile.
+              </p>
+              <div class="avatar-options">
+                <label class="avatar-option" for="avatar-male">
+                  <input
+                    id="avatar-male"
+                    type="radio"
+                    required
+                    name="avatar"
+                    value="avatar_male"
+                  />
+                  <img
+                    src="./images/avatar_male.jfif"
+                    alt="Male profile avatar"
+                    loading="lazy"
+                  />
+                  <span data-i18n="avatarMale">Male</span>
+                </label>
+                <label class="avatar-option" for="avatar-female">
+                  <input
+                    id="avatar-female"
+                    type="radio"
+                    name="avatar"
+                    value="avatar_female"
+                  />
+                  <img
+                    src="./images/avatar_female.jfif"
+                    alt="Female profile avatar"
+                    loading="lazy"
+                  />
+                  <span data-i18n="avatarFemale">Female</span>
+                </label>
+              </div>
+              <span class="field-error-text" id="auth-avatar-error" hidden></span>
+            </fieldset>
+
+            <!-- Signup Appearance Preferences -->
+            <fieldset class="appearance-picker" id="signup-preferences-picker">
+              <legend data-i18n="signupPrefsLegend">Your Preferences</legend>
+              <p class="field-hint">
+                Choose how FESEKAA looks after you sign up.
+              </p>
+
+              <span class="picker-sublabel" data-i18n="signupAppearanceLabel">Appearance</span>
+              <div class="appearance-options">
+                <label class="appearance-option" for="signup-theme-light">
+                  <input
+                    id="signup-theme-light"
+                    type="radio"
+                    name="signupAppearance"
+                    value="light"
+                    checked
+                  />
+                  <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                  <span data-i18n="settingsLight">Light</span>
+                </label>
+                <label class="appearance-option" for="signup-theme-dark">
+                  <input
+                    id="signup-theme-dark"
+                    type="radio"
+                    name="signupAppearance"
+                    value="dark"
+                  />
+                  <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                  <span data-i18n="settingsDark">Dark</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Login-only Appearance selection (Light / Dark) -->
+            <fieldset
+              class="appearance-picker"
+              id="login-appearance-picker"
+              hidden
+            >
+              <legend data-i18n="settingsAppearance">Appearance</legend>
+              <p class="field-hint" data-i18n="settingsAppearanceDesc">
+                Choose Light or Dark theme for your FESEKAA experience.
+              </p>
+              <div class="appearance-options">
+                <label class="appearance-option" for="login-theme-light">
+                  <input
+                    id="login-theme-light"
+                    type="radio"
+                    name="loginAppearance"
+                    value="light"
+                  />
+                  <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                  <span data-i18n="settingsLight">Light</span>
+                </label>
+                <label class="appearance-option" for="login-theme-dark">
+                  <input
+                    id="login-theme-dark"
+                    type="radio"
+                    name="loginAppearance"
+                    value="dark"
+                  />
+                  <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                  <span data-i18n="settingsDark">Dark</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Login-only options; display-only under approved scope. -->
+            <div class="login-options" id="login-options" hidden>
+              <label class="remember-me" for="remember-me">
+                <input id="remember-me" type="checkbox" disabled />
+                <span data-i18n="loginRememberMe">Remember Me</span>
+              </label>
+              <button
+                class="forgot-password"
+                id="forgot-password"
+                type="button"
+                disabled
+                data-i18n="loginForgotPassword"
+              >
+                Forgot Password?
+              </button>
+            </div>
+
+            <div
+              class="auth-error"
+              id="auth-error"
+              role="alert"
+              aria-live="assertive"
+              hidden
+            ></div>
+
+            <button
+              class="button button-primary auth-submit"
+              id="auth-submit"
+              type="submit"
+            >
+              Join FESEKAA
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </form>
+
+          <p class="auth-switch" id="auth-switch">
+            Already have an account?
+            <button type="button" id="auth-switch-button">Sign In</button>
+          </p>
+        </div>
+
+        <aside class="auth-aside">
+          <span class="auth-aside-kicker" data-i18n="authAsideKicker">
+            ALEXANDRIA, SERVED DIFFERENTLY
+          </span>
+          <h2>
+            <span data-i18n="authAsideHeadingLine1">Good food</span><br />
+            <span data-i18n="authAsideHeadingLine2">brings us</span><br />
+            <em data-i18n="authAsideHeadingAccent">together.</em>
+          </h2>
+          <p data-i18n="authAsideBody">
+            Discover local favourites, follow your cravings, and find something wonderful around the corner.
+          </p>
+          <div class="auth-aside-orbit" aria-hidden="true">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Authentication section - End -->
+
+    <!-- Main application - Start -->
+    <div id="app" class="app hidden">
+      <header class="main-header" id="main-header">
+        <div class="header-inner">
+          <a
+            href="#hero-section"
+            class="brand"
+            id="home-brand"
+            aria-label="FESEKAA"
+          >
+            <svg
+              class="fesekaa-mark"
+              viewBox="0 0 40 40"
+              width="36"
+              height="36"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="36" height="36" rx="11" fill="var(--accent, #FF6B00)" />
+              <path
+                d="M15 28.5V12.5C15 11.95 15.45 11.5 16 11.5H26"
+                stroke="#FFFDF9"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M15 20.5H23.5"
+                stroke="#FFFDF9"
+                stroke-width="3.2"
+                stroke-linecap="round"
+              />
+              <circle cx="26" cy="27" r="2.1" fill="#FFE3C6" />
+            </svg>
+            <span class="brand-wordmark">FESEKAA</span>
+          </a>
+
+          <!-- Sticky Redesigned Desktop Navigation (Exact 5 Items) -->
+          <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+            <a
+              class="nav-link active"
+              href="#hero-section"
+              data-nav-target="hero-section"
+              data-view="home"
+              aria-current="page"
+            >
+              <span data-i18n="navHome">Home</span>
+            </a>
+
+            <button
+              class="nav-link"
+              type="button"
+              id="nav-surprise"
+              data-nav-target="surprise-section"
+              data-view="surprise"
+            >
+              <span data-i18n="navSurpriseMe">Surprise Me</span>
+            </button>
+
+            <button
+              class="nav-link"
+              type="button"
+              id="nav-favorites"
+              data-view="favorites"
+            >
+              <span data-i18n="navFavorites">Favorites</span>
+              <span class="nav-count" id="nav-favorites-count" hidden>0</span>
+            </button>
+
+            <button
+              class="nav-link"
+              type="button"
+              id="nav-orders"
+              data-view="orders"
+            >
+              <span data-i18n="navOrders">My Orders</span>
+              <span class="nav-count" id="nav-orders-count" hidden>0</span>
+            </button>
+
+            <a
+              class="nav-link"
+              href="#testimonials-section"
+              data-nav-target="testimonials-section"
+              data-view="reviews"
+            >
+              <span>Reviews</span>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <!-- In-App Order Notifications Bell + Dropdown -->
+            <div class="notifications-menu-wrap" id="notifications-menu-wrap">
+              <button
+                class="icon-button notifications-header-btn"
+                id="nav-notifications-btn"
+                type="button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="notifications-panel"
+                data-i18n-aria="navNotifications"
+                aria-label="Order Notifications"
+              >
+                <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                <span
+                  class="cart-count-badge"
+                  id="nav-notifications-count"
+                  hidden
+                >0</span>
+              </button>
+
+              <div
+                class="notifications-panel"
+                id="notifications-panel"
+                role="region"
+                data-i18n-aria="navNotifications"
+                aria-label="Order Notifications"
+                hidden
+              >
+                <div class="notifications-panel-header">
+                  <div>
+                    <strong data-i18n="notificationsTitle">Order Notifications</strong>
+                    <span class="notifications-sub" data-i18n="notificationsSub">In-app updates</span>
+                  </div>
+                  <div class="notifications-panel-actions">
+                    <button
+                      type="button"
+                      class="notifications-text-btn"
+                      id="notifications-mark-all-btn"
+                      data-i18n="notificationsMarkAll"
+                    >
+                      Mark all read
+                    </button>
+                    <button
+                      type="button"
+                      class="notifications-text-btn"
+                      id="notifications-clear-btn"
+                      data-i18n="notificationsClear"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="notifications-list"
+                  id="notifications-list"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Cart Page shortcut -->
+            <button
+              class="icon-button cart-header-btn"
+              id="nav-cart-btn"
+              type="button"
+              data-i18n-aria="navCart"
+              aria-label="Your Cart"
+            >
+              <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+              <span class="cart-count-badge" id="nav-cart-count" hidden>0</span>
+            </button>
+
+            <!-- Clear Sun/Moon Theme Icon Button -->
+            <button
+              class="icon-button theme-toggle mode-icon-btn"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-label="Switch to dark mode"
+              title="Switch to dark mode"
+            >
+              <svg
+                class="mode-sun-svg"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+              <svg
+                class="mode-moon-svg"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"
+                />
+              </svg>
+            </button>
+
+            <!-- Account Menu Pill + Dropdown (shown when authenticated) -->
+            <div class="profile-menu-wrap" id="profile-menu-wrap">
+              <button
+                class="profile-avatar-btn"
+                id="profile-shortcut"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="profile-dropdown"
+                aria-label="Open account menu"
+              >
+                <span class="profile-avatar-frame" id="header-avatar-slot">
+                  <i class="fa-regular fa-user" aria-hidden="true"></i>
+                </span>
+                <i
+                  class="fa-solid fa-chevron-down profile-chevron"
+                  aria-hidden="true"
+                ></i>
+              </button>
+
+              <div
+                class="profile-dropdown"
+                id="profile-dropdown"
+                role="menu"
+                aria-label="Account menu"
+                hidden
+              >
+                <div class="dropdown-user-header">
+                  <img
+                    src="./images/avatar_male.jfif"
+                    alt=""
+                    id="dropdown-user-avatar"
+                    class="dropdown-avatar-img"
+                  />
+                  <div class="dropdown-user-meta">
+                    <strong id="dropdown-user-name"></strong>
+                    <span id="dropdown-user-email" dir="ltr"></span>
+                  </div>
+                </div>
+                <div class="dropdown-divider" role="separator"></div>
+                <button
+                  type="button"
+                  class="dropdown-item"
+                  role="menuitem"
+                  id="dropdown-profile-btn"
+                >
+                  <i class="fa-regular fa-user" aria-hidden="true"></i>
+                  <span data-i18n="navProfile">Profile</span>
+                </button>
+                <button
+                  type="button"
+                  class="dropdown-item"
+                  role="menuitem"
+                  id="dropdown-settings-btn"
+                >
+                  <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                  <span data-i18n="navSettings">Settings</span>
+                </button>
+                <button
+                  type="button"
+                  class="dropdown-item"
+                  role="menuitem"
+                  id="dropdown-manage-btn"
+                  data-admin-only="true"
+                >
+                  <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                  <span data-i18n="navManage">Manage Catalog</span>
+                </button>
+                <button
+                  type="button"
+                  class="dropdown-item dropdown-item-signout"
+                  role="menuitem"
+                  id="dropdown-signout-btn"
+                >
+                  <i
+                    class="fa-solid fa-right-from-bracket"
+                    aria-hidden="true"
+                  ></i>
+                  <span data-i18n="navSignOut">Sign Out</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Mobile Secondary Drawer Toggle -->
+            <button
+              class="icon-button mobile-nav-toggle"
+              id="mobile-nav-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobile-nav-drawer"
+              data-i18n-aria="navOpenMenu"
+              aria-label="Open navigation menu"
+            >
+              <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Secondary Drawer -->
+      <div
+        class="mobile-nav-backdrop"
+        id="mobile-nav-backdrop"
+        hidden
+      ></div>
+      <aside
+        class="mobile-nav-drawer"
+        id="mobile-nav-drawer"
+        aria-label="Mobile menu"
+        hidden
+      >
+        <div class="mobile-drawer-header">
+          <span class="mobile-drawer-title" data-i18n="navMenuTitle">Menu</span>
+          <button
+            type="button"
+            class="icon-button mobile-drawer-close"
+            id="mobile-nav-close"
+            data-i18n-aria="navCloseMenu"
+            aria-label="Close navigation menu"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav class="mobile-drawer-links" aria-label="Secondary links">
+          <button
+            type="button"
+            class="mobile-drawer-link"
+            data-mobile-view="home"
+            data-mobile-target="about-section"
+          >
+            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+            <span>About FESEKAA</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-drawer-link"
+            data-mobile-view="home"
+            data-mobile-target="highlights-section"
+          >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Services &amp; Features</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-drawer-link"
+            data-mobile-view="faq"
+            data-mobile-target="faq-section"
+          >
+            <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+            <span data-i18n="navFaq">FAQ</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-drawer-link"
+            data-mobile-view="home"
+            data-mobile-target="testimonials-section"
+          >
+            <i class="fa-regular fa-comments" aria-hidden="true"></i>
+            <span>Client Reviews</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-drawer-link"
+            data-mobile-view="home"
+            data-mobile-target="neighborhoods-section"
+          >
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>Alexandria Areas</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-drawer-link"
+            data-mobile-view="home"
+            data-mobile-target="restaurants-section"
+          >
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+            <span>Restaurants &amp; Menu</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-drawer-link"
+            data-mobile-view="cart"
+          >
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+            <span data-i18n="navCart">Your Cart</span>
+            <span class="nav-count" id="mobile-cart-count" hidden>0</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-drawer-link"
+            data-mobile-view="profile"
+          >
+            <i class="fa-regular fa-user" aria-hidden="true"></i>
+            <span data-i18n="navProfile">Profile</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-drawer-link"
+            data-mobile-view="settings"
+          >
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            <span data-i18n="navSettings">Settings</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-drawer-link"
+            data-mobile-view="manage"
+            data-admin-only="true"
+          >
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            <span data-i18n="navManage">Manage Catalog</span>
+          </button>
+        </nav>
+
+        <div class="mobile-drawer-footer">
+          <button
+            type="button"
+            class="button button-outline mobile-drawer-signout"
+            id="mobile-signout-btn"
+          >
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            <span data-i18n="navSignOut">Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Home view - Start -->
+      <main class="home-page" id="home-top">
+        <!-- 1. HERO (Premium Stays PDF Page 2: 1280x785px + 58% Overlay) -->
+        <section class="home-hero landing-frame" id="hero-section">
+          <img
+            src="./images/welcome-slide-2.jpeg"
+            alt="Curated Alexandria dining table spread"
+            class="hero-bg-photo"
+          />
+          <div class="hero-bg-overlay" aria-hidden="true"></div>
+
+          <div class="hero-content">
+            <h1>Find Your Next Craving in Alexandria</h1>
+            <p data-i18n="heroBody">
+              Discover handpicked local restaurants, neighborhood kitchens, patisseries, and cafés across Alexandria — all in one marketplace.
+            </p>
+            <div class="hero-cta-group">
+              <a
+                class="button button-primary hero-order-btn"
+                id="hero-order-meal-btn"
+                href="#meals-section"
+              >
+                <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+                <span>Order Your Meal</span>
+              </a>
+              <a class="button hero-glass-btn" href="#restaurants-section">
+                <span data-i18n="heroPrimaryCta">Explore Restaurants</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a class="button button-light" href="#surprise-section">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span data-i18n="heroSecondaryCta">Surprise Me</span>
+              </a>
+            </div>
+          </div>
+
+          <a
+            class="hero-scroll-indicator"
+            id="hero-scroll-indicator"
+            href="#about-section"
+            aria-label="Scroll down to About section"
+            title="Scroll down"
+          >
+            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          </a>
+        </section>
+
+        <!-- 2. ABOUT & 3. FEATURED COLLECTIONS (Premium Stays PDF Page 2-3) -->
+        <section
+          class="landing-frame about-collections-section"
+          id="about-section"
+          aria-labelledby="about-heading"
+        >
+          <div class="about-editorial-row">
+            <div class="about-frame-badge" aria-label="17 Local Partners in Alexandria">
+              <div class="about-frame-inner">
+                <span class="about-frame-number">17</span>
+                <span class="about-frame-label" data-i18n="aboutBadgeLabel">Local Partners</span>
+              </div>
+            </div>
+
+            <div class="about-heading-col">
+              <span class="about-us-label" data-i18n="aboutEyebrow">ABOUT US</span>
+              <h2 id="about-heading" data-i18n="aboutTitle">
+                Who We Are in Alexandria’s Food Scene
+              </h2>
+            </div>
+
+            <div class="about-copy">
+              <p data-i18n="aboutBody">
+                FESEKAA brings together independent restaurants, coastal seafood kitchens, neighborhood bakeries, and classic breakfast spots across Alexandria. Compare dishes side by side, save your favorites, and order Cash on Delivery across multiple restaurants in one cart with transparent EGP pricing.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="collections-grid"
+            id="collections-grid"
+            aria-label="Featured food collections"
+          ></div>
+        </section>
+
+        <!-- 4. FEATURES / OUR SERVICES — ALL 11 CARDS (Premium Stays PDF Page 4) -->
+        <section
+          class="landing-frame highlights-section"
+          id="highlights-section"
+          aria-labelledby="highlights-heading"
+        >
+          <div class="highlights-layout">
+            <div class="highlights-intro">
+              <span class="services-eyebrow" data-i18n="highlightsEyebrow">OUR SERVICES</span>
+              <h2 id="highlights-heading" data-i18n="highlightsHeading">
+                Experience effortless food discovery
+              </h2>
+            </div>
+            <div class="highlights-grid" id="highlights-grid"></div>
+          </div>
+        </section>
+
+        <!-- 5. UNMATCHED QUALITY / FAQ ACCORDION (Premium Stays PDF Page 4) -->
+        <section
+          class="landing-frame faq-section"
+          id="faq-section"
+          aria-labelledby="faq-heading"
+        >
+          <div class="faq-layout">
+            <div class="faq-media-panel">
+              <div class="faq-image-frame">
+                <img
+                  src="./images/welcome-slide-4.jpeg"
+                  alt="Prepared meal from Alexandria's food marketplace"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div class="faq-content-panel">
+              <span class="why-choose-label" data-i18n="faqEyebrow">WHY CHOOSE US</span>
+              <h2 id="faq-heading" data-i18n="faqHeading">Unmatched quality, trust, and clarity</h2>
+
+              <div class="faq-accordion" id="faq-accordion"></div>
+
+              <div class="faq-more-row">
+                <button type="button" class="text-link" id="faq-view-all-btn">
+                  <span>View all 10 marketplace questions</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. WHAT OUR CLIENTS SAY — 6 PEOPLE INTERACTIVE CAROUSEL (PDF Page 5 + Prompt Sec 7) -->
+        <section
+          class="landing-frame testimonials-section"
+          id="testimonials-section"
+          aria-labelledby="testimonials-heading"
+        >
+          <div class="testimonials-header">
+            <div>
+              <h2 id="testimonials-heading">What Our Clients Say</h2>
+              <p class="testimonials-subtitle">
+                Community highlights from Alexandria diners using FESEKAA
+              </p>
+            </div>
+
+            <div class="testimonials-controls" role="group" aria-label="Testimonials carousel controls">
+              <span class="testimonials-status" id="testimonials-status" aria-live="polite">
+                1 / 3
+              </span>
+              <button
+                type="button"
+                class="carousel-nav-btn"
+                id="testimonials-prev"
+                aria-label="Previous testimonials"
+              >
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="carousel-nav-btn"
+                id="testimonials-next"
+                aria-label="Next testimonials"
+              >
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="testimonials-carousel"
+            id="testimonials-carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Client testimonials"
+            tabindex="0"
+          >
+            <div class="testimonials-viewport">
+              <div class="testimonials-track" id="testimonials-track"></div>
+            </div>
+            <div
+              class="testimonials-dots"
+              id="testimonials-dots"
+              role="tablist"
+              aria-label="Choose testimonial slide"
+            ></div>
+          </div>
+
+          <div class="review-submit-panel" id="review-submit-panel">
+            <div class="review-submit-header">
+              <div>
+                <span class="eyebrow">SHARE YOUR EXPERIENCE</span>
+                <h3>Write a Restaurant Review</h3>
+              </div>
+              <span class="review-count-pill" id="reviews-total-pill"></span>
+            </div>
+
+            <form id="review-form" class="review-form" novalidate>
+              <div class="checkout-grid-2">
+                <label class="auth-field" id="rev-name-field" for="rev-name">
+                  <span class="field-label-row">
+                    <span>Your Name</span>
+                    <span class="required-mark" aria-hidden="true">*</span>
+                  </span>
+                  <input
+                    id="rev-name"
+                    name="reviewerName"
+                    type="text"
+                    required
+                    minlength="2"
+                    maxlength="60"
+                    placeholder="Enter your name"
+                  />
+                  <span class="field-error-text" id="rev-name-error" hidden></span>
+                </label>
+
+                <label class="auth-field" id="rev-restaurant-field" for="rev-restaurant">
+                  <span class="field-label-row">
+                    <span>Restaurant</span>
+                    <span class="required-mark" aria-hidden="true">*</span>
+                  </span>
+                  <select id="rev-restaurant" name="restaurant" required>
+                    <option value="">Select a restaurant...</option>
+                  </select>
+                  <span class="field-error-text" id="rev-restaurant-error" hidden></span>
+                </label>
+              </div>
+
+              <div class="checkout-grid-2">
+                <label class="auth-field" id="rev-role-field" for="rev-role">
+                  <span class="field-label-row">
+                    <span>Neighborhood / Note</span>
+                    <span class="optional-tag">(Optional)</span>
+                  </span>
+                  <input
+                    id="rev-role"
+                    name="reviewerRole"
+                    type="text"
+                    maxlength="80"
+                    placeholder="e.g. Sporting · Regular Diner"
+                  />
+                </label>
+
+                <label class="auth-field" id="rev-rating-field" for="rev-rating">
+                  <span class="field-label-row">
+                    <span>Rating</span>
+                    <span class="required-mark" aria-hidden="true">*</span>
+                  </span>
+                  <select id="rev-rating" name="rating" required>
+                    <option value="5">5 / 5 — Excellent</option>
+                    <option value="4">4 / 5 — Very Good</option>
+                    <option value="3">3 / 5 — Good</option>
+                    <option value="2">2 / 5 — Fair</option>
+                    <option value="1">1 / 5 — Needs Improvement</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="auth-field" id="rev-text-field" for="rev-text">
+                <span class="field-label-row">
+                  <span>Your Review</span>
+                  <span class="required-mark" aria-hidden="true">*</span>
+                </span>
+                <textarea
+                  id="rev-text"
+                  name="reviewText"
+                  rows="3"
+                  required
+                  minlength="5"
+                  maxlength="600"
+                  placeholder="Share what you ordered and what stood out..."
+                ></textarea>
+                <span class="field-error-text" id="rev-text-error" hidden></span>
+              </label>
+
+              <div class="review-form-footer">
+                <div class="field-error-text" id="review-form-error" hidden role="alert"></div>
+                <button type="submit" class="button button-primary" id="review-submit-btn">
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                  <span>Submit Review</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="community-reviews-section" id="community-reviews-section" hidden>
+              <div class="community-reviews-header">
+                <h4>Recent Diner Reviews</h4>
+                <span class="community-reviews-count" id="community-reviews-count"></span>
+              </div>
+              <div class="community-reviews-grid" id="community-reviews-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. EXPLORE OFFERINGS / SERVICE AREAS (Premium Stays PDF Page 5-6) -->
+        <section
+          class="landing-frame neighborhoods-section"
+          id="neighborhoods-section"
+          aria-labelledby="neighborhoods-heading"
+        >
+          <div class="neighborhoods-header">
+            <span class="service-areas-label" data-i18n="neighborhoodsEyebrow">SERVICE AREAS</span>
+            <h2 id="neighborhoods-heading" data-i18n="neighborhoodsHeading">
+              Explore Our Extensive Alexandria Offerings
+            </h2>
+            <p class="neighborhoods-desc" data-i18n="neighborhoodsDesc">
+              Filter restaurants and dishes across Sporting, Raml Station, Attarin, Stanley, El Bahriya, and beyond.
+            </p>
+            <div
+              class="neighborhood-chips"
+              id="neighborhood-chips"
+              aria-label="Filter by Alexandria neighborhood"
+            ></div>
+          </div>
+
+          <div class="neighborhoods-editorial-gallery">
+            <figure class="editorial-gallery-card editorial-card-left">
+              <img
+                src="./images/grilled_fish.jfif"
+                alt="Charcoal grilled coastal seafood"
+                loading="lazy"
+              />
+              <div class="editorial-gallery-overlay" aria-hidden="true"></div>
+              <figcaption>
+                <span class="editorial-caption-sub" data-i18n="neighborhoodCaptionCoastal">Coastal Dining</span>
+              </figcaption>
+            </figure>
+
+            <figure class="editorial-gallery-card editorial-card-main">
+              <img
+                src="./images/welcome-slide-3.jpeg"
+                alt="Fresh dishes served across Alexandria"
+                loading="lazy"
+              />
+              <div class="editorial-gallery-overlay" aria-hidden="true"></div>
+              <figcaption>
+                <span class="editorial-caption-main" data-i18n="neighborhoodCaptionMainTitle">Alexandria</span>
+              </figcaption>
+            </figure>
+
+            <figure class="editorial-gallery-card editorial-card-right">
+              <img
+                src="./images/Egyptian_breakfast.jpg"
+                alt="Traditional Egyptian breakfast spread"
+                loading="lazy"
+              />
+              <div class="editorial-gallery-overlay" aria-hidden="true"></div>
+              <figcaption>
+                <span class="editorial-caption-sub" data-i18n="neighborhoodCaptionBreakfast">Morning Classics</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p class="find-location-text">Find your favorite Alexandria neighborhood</p>
+          <div class="offerings-divider" aria-hidden="true"></div>
+        </section>
+
+        <!-- 8. INTERACTIVE FESEKAA MARKETPLACE DISCOVERY (Surprise Me, Search, Categories, Restaurants, Meals) -->
+        <section
+          class="section-container surprise-section"
+          id="surprise-section"
+          aria-labelledby="surprise-title"
+        >
+          <div class="surprise-vault-inner">
+            <div class="surprise-copy">
+              <span class="eyebrow surprise-eyebrow" data-i18n="surpriseEyebrow">
+                FESEKAA ORIGINAL EXPERIENCE
+              </span>
+              <span class="surprise-kicker">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span data-i18n="surpriseKicker">SURPRISE ME</span>
+              </span>
+              <h2 id="surprise-title">
+                <span data-i18n="surpriseTitleTop">Discover Your Next</span><br />
+                <span data-i18n="surpriseTitleAccent">Craving.</span>
+              </h2>
+              <p data-i18n="surpriseBody">
+                Let FESEKAA suggest an available dish from our Alexandria partners when you cannot decide what to enjoy next.
+              </p>
+              <div class="vault-action-area">
+                <button
+                  class="button button-light"
+                  id="surprise-btn"
+                  type="button"
+                >
+                  <span data-i18n="surpriseBtn">Surprise Me</span>
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                </button>
+                <p
+                  class="surprise-attempts"
+                  id="surprise-attempts"
+                  aria-live="polite"
+                >
+                  You have 3 chances to discover something unexpected.
+                </p>
+                <div
+                  class="vault-attempt-indicators"
+                  id="vault-attempt-indicators"
+                  aria-label="Three Surprise Me attempts available"
+                >
+                  <span class="vault-attempt active" data-attempt="1">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                  </span>
+                  <span class="vault-attempt active" data-attempt="2">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                  </span>
+                  <span class="vault-attempt active" data-attempt="3">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="surprise-mark vault-visual"
+              id="vault-visual"
+              aria-hidden="true"
+            >
+              <div class="vault-glow"></div>
+              <div class="vault-orbit vault-orbit-one"></div>
+              <div class="vault-orbit vault-orbit-two"></div>
+              <div class="vault-symbol">
+                <span class="seal-ring"></span>
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span class="vault-spark vault-spark-one">✦</span>
+                <span class="vault-spark vault-spark-two">✧</span>
+                <span class="vault-spark vault-spark-three">✦</span>
+              </div>
+              <span class="vault-visual-caption" data-i18n="surpriseCaption">
+                Mystery seal — reveal an offer
+              </span>
+            </div>
+          </div>
+
+          <div
+            class="surprise-result hidden"
+            id="surprise-result"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div class="result-heading">
+              <span class="result-label">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                <span data-i18n="surpriseRevealedBadge">MYSTERY REVEALED</span>
+              </span>
+              <h3 data-i18n="surpriseRevealedHeading">Your next craving has been revealed.</h3>
+              <p data-i18n="surpriseRevealedSub">
+                Inspect its details or add this exact offer straight to your cart.
+              </p>
+            </div>
+            <div
+              class="surprise-result-content"
+              id="surprise-result-content"
+            ></div>
+            <div class="surprise-result-actions">
+              <button
+                class="button button-primary"
+                id="surprise-buy-now-btn"
+                type="button"
+              >
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                <span data-i18n="actionBuyNow">Buy Now</span>
+              </button>
+              <button
+                class="button button-light"
+                id="surprise-add-cart-btn"
+                type="button"
+              >
+                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
+                <span data-i18n="actionAddToCart">Add to Cart</span>
+              </button>
+              <button
+                class="button button-text-light"
+                id="explore-surprise"
+                type="button"
+              >
+                <span data-i18n="surpriseViewDetails">View Details</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+              <button
+                class="button button-text-light"
+                id="try-again-btn"
+                type="button"
+              >
+                <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                <span data-i18n="surpriseRevealAnother">Reveal Another</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. SEARCH -->
+        <section class="section-container search-section" id="search-section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow" data-i18n="searchEyebrow">FIND YOUR NEXT FAVOURITE</span>
+              <h2 data-i18n="searchHeading">What are you craving?</h2>
+            </div>
+          </div>
+          <div class="search-controls">
+            <label class="search-box" for="global-search">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input
+                id="global-search"
+                type="search"
+                data-i18n-placeholder="searchPlaceholder"
+                placeholder="Search restaurants, areas, meals, or categories..."
+                autocomplete="off"
+              />
+              <button
+                id="clear-search"
+                type="button"
+                data-i18n-aria="searchClear"
+                aria-label="Clear search"
+                class="clear-search hidden"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </label>
+            <button
+              class="filter-button"
+              id="sort-button"
+              type="button"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
+              <span>Sort: A–Z</span>
+            </button>
+          </div>
+          <div
+            id="search-results-info"
+            class="search-results-info"
+            aria-live="polite"
+          ></div>
+        </section>
+
+        <!-- 5. CATEGORIES -->
+        <section
+          class="section-container categories-section"
+          id="categories-section"
+        >
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow" data-i18n="categoriesEyebrow">BROWSE BY CRAVING</span>
+              <h2 data-i18n="categoriesHeading">Explore Categories</h2>
+            </div>
+          </div>
+          <div class="category-list" id="category-list"></div>
+        </section>
+
+        <!-- 6. FEATURED RESTAURANTS -->
+        <section
+          class="section-container restaurants-section"
+          id="restaurants-section"
+        >
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow" data-i18n="restaurantsEyebrow">LOCAL PLACES, GOOD TASTE</span>
+              <h2 data-i18n="restaurantsHeading">Featured Restaurants</h2>
+              <p class="section-description" data-i18n="restaurantsDesc">
+                Explore Alexandria’s independent restaurants, bakeries, and cafés.
+              </p>
+            </div>
+            <div class="section-heading-actions">
+              <button class="text-link" id="open-manage-shortcut" type="button" data-admin-only="true">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                <span>Manage Catalog</span>
+              </button>
+              <button class="text-link" id="view-all-restaurants" type="button">
+                <span>View All Restaurants</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="restaurant-grid" id="restaurant-grid"></div>
+          <div class="empty-state hidden" id="restaurant-empty">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+            <h3 data-i18n="restaurantsEmptyTitle">No restaurants found</h3>
+            <p data-i18n="restaurantsEmptyBody">Try another search or category to discover more places.</p>
+            <button
+              class="button button-outline empty-reset-btn"
+              type="button"
+              data-reset-discovery
+              data-i18n="resetFilters"
+            >
+              Reset Search &amp; Filters
+            </button>
+          </div>
+        </section>
+
+        <!-- 7. POPULAR MEALS -->
+        <section class="section-container meals-section" id="meals-section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow" data-i18n="mealsEyebrow">WORTH A TASTE</span>
+              <h2 data-i18n="mealsHeading">Popular Meals</h2>
+              <p class="section-description" data-i18n="mealsDesc">
+                Browse restaurant-specific dishes, compare offer prices, and add to cart.
+              </p>
+            </div>
+            <button class="text-link" id="view-all-meals" type="button">
+              <span>View All Meals</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="meal-grid" id="meal-grid"></div>
+          <div class="empty-state hidden" id="meal-empty">
+            <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+            <h3 data-i18n="mealsEmptyTitle">No meals found</h3>
+            <p data-i18n="mealsEmptyBody">Try another search or category to find your next favourite.</p>
+            <button
+              class="button button-outline empty-reset-btn"
+              type="button"
+              data-reset-discovery
+              data-i18n="resetFilters"
+            >
+              Reset Search &amp; Filters
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Home view - End -->
+
+      <!-- Favorites view - Start -->
+      <section
+        class="subpage-view section-container hidden"
+        id="favorites-view"
+        aria-labelledby="favorites-heading"
+      >
+        <div class="subpage-header">
+          <div>
+            <span class="eyebrow" data-i18n="favoritesEyebrow">SAVED BY YOU</span>
+            <h1 id="favorites-heading" data-i18n="favoritesHeading">Your Favorites</h1>
+            <p class="section-description" data-i18n="favoritesDesc">
+              Restaurants and meals saved to your FESEKAA account.
+            </p>
+          </div>
+          <button class="button button-outline" type="button" data-go-home>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span data-i18n="navBackHome">Back to Home</span>
+          </button>
+        </div>
+
+        <div class="favorites-tabs" role="tablist" aria-label="Favorites filter">
+          <button
+            class="category-chip active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-fav-tab="all"
+            data-i18n="favoritesTabAll"
+          >
+            All Saved
+          </button>
+          <button
+            class="category-chip"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-fav-tab="meals"
+            data-i18n="favoritesTabMeals"
+          >
+            Saved Meals
+          </button>
+          <button
+            class="category-chip"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-fav-tab="restaurants"
+            data-i18n="favoritesTabRestaurants"
+          >
+            Saved Restaurants
+          </button>
+        </div>
+
+        <div id="favorites-content" class="favorites-content"></div>
+      </section>
+
+      <!-- Favorites view - End -->
+
+      <!-- Cart view - Start -->
+      <section
+        class="subpage-view section-container hidden"
+        id="cart-view"
+        aria-labelledby="cart-heading"
+      >
+        <div class="subpage-header">
+          <div>
+            <span class="eyebrow" data-i18n="cartEyebrow">YOUR ORDER BASKET</span>
+            <h1 id="cart-heading" data-i18n="cartHeading">Your Cart</h1>
+            <p class="section-description" data-i18n="cartDesc">
+              Meals are grouped by restaurant. Each restaurant creates its own independent order with a fixed 25 EGP delivery fee.
+            </p>
+          </div>
+          <button class="button button-outline" type="button" data-go-home>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span data-i18n="continueBrowsing">Continue Browsing</span>
+          </button>
+        </div>
+
+        <div id="cart-content" class="cart-content"></div>
+      </section>
+
+      <!-- Cart view - End -->
+
+      <!-- Checkout view - Start -->
+      <section
+        class="subpage-view section-container hidden"
+        id="checkout-view"
+        aria-labelledby="checkout-heading"
+      >
+        <div class="subpage-header">
+          <div>
+            <span class="eyebrow" data-i18n="checkoutEyebrow">DELIVERY &amp; PAYMENT</span>
+            <h1 id="checkout-heading" data-i18n="checkoutHeading">Checkout</h1>
+            <p class="section-description" data-i18n="checkoutDesc">
+              Enter your delivery details in Alexandria and review your final total.
+            </p>
+          </div>
+          <button
+            class="button button-outline"
+            type="button"
+            id="checkout-back-cart-btn"
+          >
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span data-i18n="checkoutBackCart">Back to Cart</span>
+          </button>
+        </div>
+
+        <div id="checkout-content" class="checkout-content"></div>
+      </section>
+
+      <!-- Checkout view - End -->
+
+      <!-- My Orders view - Start -->
+      <section
+        class="subpage-view section-container hidden"
+        id="orders-view"
+        aria-labelledby="orders-heading"
+      >
+        <div class="subpage-header">
+          <div>
+            <span class="eyebrow" data-i18n="ordersEyebrow">ORDER HISTORY</span>
+            <h1 id="orders-heading" data-i18n="ordersHeading">My Orders</h1>
+            <p class="section-description" data-i18n="ordersDesc">
+              Every order, from the moment it's placed to the moment it arrives.
+            </p>
+          </div>
+          <button class="button button-outline" type="button" data-go-home>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span data-i18n="heroPrimaryCta">Explore Restaurants</span>
+          </button>
+        </div>
+
+        <div id="orders-content" class="orders-content"></div>
+      </section>
+
+      <!-- My Orders view - End -->
+
+      <!-- Profile view - Start -->
+      <section
+        class="subpage-view section-container hidden"
+        id="profile-view"
+        aria-labelledby="profile-heading"
+      >
+        <div class="subpage-header">
+          <div>
+            <span class="eyebrow" data-i18n="profileEyebrow">ACCOUNT &amp; PREFERENCES</span>
+            <h1 id="profile-heading" data-i18n="profileHeading">Your Profile</h1>
+            <p class="section-description" data-i18n="profileDesc">
+              Manage your FESEKAA account details and appearance preferences.
+            </p>
+          </div>
+          <button class="button button-outline" type="button" data-go-home>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span data-i18n="navBackHome">Back to Home</span>
+          </button>
+        </div>
+
+        <div id="profile-content" class="profile-content"></div>
+      </section>
+
+      <!-- Profile view - End -->
+
+      <!-- Settings view - Start -->
+      <section
+        class="subpage-view section-container hidden"
+        id="settings-view"
+        aria-labelledby="settings-heading"
+      >
+        <div class="subpage-header">
+          <div>
+            <span class="eyebrow" data-i18n="settingsEyebrow">PREFERENCES</span>
+            <h1 id="settings-heading" data-i18n="settingsHeading">Settings</h1>
+            <p class="section-description">
+              Manage your appearance theme and notification sound preferences.
+            </p>
+          </div>
+          <button class="button button-outline" type="button" data-go-home>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span data-i18n="navBackHome">Back to Home</span>
+          </button>
+        </div>
+
+        <div id="settings-content" class="settings-content"></div>
+      </section>
+
+      <!-- Manage Catalog CRUD view - Start -->
+      <section
+        class="subpage-view section-container hidden"
+        id="manage-view"
+        aria-labelledby="manage-heading"
+      >
+        <div class="subpage-header">
+          <div>
+            <span class="eyebrow">CATALOG MANAGEMENT</span>
+            <h1 id="manage-heading">Manage Restaurants &amp; Meals</h1>
+            <p class="section-description">
+              Add, edit, or delete FESEKAA restaurants and menu meals stored in MongoDB.
+            </p>
+          </div>
+          <button class="button button-outline" type="button" data-go-home>
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span data-i18n="navBackHome">Back to Home</span>
+          </button>
+        </div>
+
+        <div class="favorites-tabs manage-tabs" role="tablist" aria-label="Manage collection">
+          <button
+            class="category-chip active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-manage-tab="restaurants"
+          >
+            Restaurants
+          </button>
+          <button
+            class="category-chip"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-manage-tab="meals"
+          >
+            Meals
+          </button>
+        </div>
+
+        <div id="manage-content" class="manage-content"></div>
+      </section>
+      <!-- Manage Catalog CRUD view - End -->
+
+      <!-- FOOTER (Fixed Dark in Both Themes, PDF Page 7 + V5.4 Section 14) -->
+      <footer class="main-footer" aria-label="FESEKAA footer">
+        <div class="footer-inner">
+          <div class="footer-surface">
+            <div class="footer-brand-col">
+              <div class="footer-brand">FESEKAA</div>
+              <p class="footer-tagline" data-i18n="footerTagline">
+                Discover Alexandria’s food scene and find your next favorite bite.
+              </p>
+            </div>
+
+            <div class="footer-nav-col">
+              <span class="footer-col-title" data-i18n="footerNavTitle">Navigation</span>
+              <div class="footer-links">
+                <a href="#hero-section" data-footer-view="home" data-i18n="navHome">Home</a>
+                <a href="#about-section" data-footer-section="about-section">About Us</a>
+                <a href="#highlights-section" data-footer-section="highlights-section">Services</a>
+                <a href="#faq-section" data-footer-section="faq-section" data-i18n="navFaq">FAQ</a>
+                <a href="#testimonials-section" data-footer-section="testimonials-section">Reviews</a>
+                <a href="#neighborhoods-section" data-footer-section="neighborhoods-section">Locations</a>
+                <a href="#surprise-section" data-footer-section="surprise-section" data-i18n="navSurpriseMe">Surprise Me</a>
+                <a href="#favorites" data-footer-view="favorites" data-i18n="navFavorites">Favorites</a>
+                <a href="#orders" data-footer-view="orders" data-i18n="navOrders">My Orders</a>
+                <a href="#cart" data-footer-view="cart">Cart</a>
+                <a href="#manage" data-footer-view="manage" data-admin-only="true">Manage Catalog</a>
+              </div>
+            </div>
+
+            <div class="footer-info-col">
+              <span class="footer-col-title">Contact Info</span>
+              <ul class="footer-info-list">
+                <li>hello@fesekaa.alex.demo</li>
+                <li>orders@fesekaa.alex.demo</li>
+                <li data-i18n="footerLoc">Alexandria, Egypt · 25 EGP Fixed Delivery</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom-bar">
+            <span class="footer-copy">
+              © <span id="current-year"></span> FESEKAA.
+              <span data-i18n="footerRights">All rights reserved.</span>
+            </span>
+            <div class="footer-social" aria-label="Quick marketplace links">
+              <a href="#restaurants-section" data-footer-section="restaurants-section" aria-label="Browse Restaurants" title="Browse Restaurants">
+                <i class="fa-solid fa-store" aria-hidden="true"></i>
+              </a>
+              <a href="#surprise-section" data-footer-section="surprise-section" aria-label="Surprise Me" title="Surprise Me">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+              </a>
+              <a href="#testimonials-section" data-footer-section="testimonials-section" aria-label="Client Reviews" title="Client Reviews">
+                <i class="fa-regular fa-comments" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Fixed Mobile Bottom Navigation Bar (<= 960px, mirrors exact 5 Navbar items) -->
+      <nav
+        class="mobile-bottom-nav"
+        id="mobile-bottom-nav"
+        aria-label="Mobile navigation"
+      >
+        <button
+          type="button"
+          class="bottom-nav-item active"
+          data-bottom-view="home"
+          data-bottom-target="hero-section"
+        >
+          <i class="fa-solid fa-house" aria-hidden="true"></i>
+          <span data-i18n="navHome">Home</span>
+        </button>
+
+        <button
+          type="button"
+          class="bottom-nav-item"
+          data-bottom-view="surprise"
+          data-bottom-target="surprise-section"
+        >
+          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+          <span data-i18n="navSurpriseMe">Surprise Me</span>
+        </button>
+
+        <button
+          type="button"
+          class="bottom-nav-item"
+          data-bottom-view="favorites"
+        >
+          <span class="bottom-nav-icon-wrap">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <span class="bottom-nav-badge" id="bottom-favorites-count" hidden>0</span>
+          </span>
+          <span data-i18n="navFavorites">Favorites</span>
+        </button>
+
+        <button
+          type="button"
+          class="bottom-nav-item"
+          data-bottom-view="orders"
+        >
+          <span class="bottom-nav-icon-wrap">
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span class="bottom-nav-badge" id="bottom-orders-count" hidden>0</span>
+          </span>
+          <span data-i18n="navOrders">My Orders</span>
+        </button>
+
+        <button
+          type="button"
+          class="bottom-nav-item"
+          data-bottom-view="reviews"
+          data-bottom-target="testimonials-section"
+        >
+          <i class="fa-regular fa-comments" aria-hidden="true"></i>
+          <span>Reviews</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Shared modal dialog - Start -->
+    <div
+      class="modal-backdrop"
+      id="app-modal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-dialog" id="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="eyebrow" id="modal-eyebrow">FESEKAA</span>
+            <h2 id="modal-title">Details</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button modal-close-btn"
+            id="modal-close-btn"
+            aria-label="Close"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Order confirmation overlay - Start -->
+    <div
+      class="modal-backdrop"
+      id="order-confirmation-overlay"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="order-confirm-title"
+    >
+      <div class="order-confirm-card">
+        <div class="order-confirm-brand" aria-label="FESEKAA">
+          <svg
+            class="fesekaa-mark"
+            viewBox="0 0 40 40"
+            width="40"
+            height="40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="var(--accent, #FF6B00)" />
+            <path
+              d="M15 28.5V12.5C15 11.95 15.45 11.5 16 11.5H26"
+              stroke="#FFFDF9"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M15 20.5H23.5"
+              stroke="#FFFDF9"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            <circle cx="26" cy="27" r="2.1" fill="#FFE3C6" />
+          </svg>
+          <span class="brand-wordmark">FESEKAA</span>
+        </div>
+        <span class="status-badge status-success">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          <span data-i18n="confirmBadge">Order Confirmed</span>
+        </span>
+        <h2 id="order-confirm-title" data-i18n="confirmSingleTitle">Your order has been placed.</h2>
+        <div id="order-confirm-summary" class="order-confirm-summary"></div>
+        <div class="order-confirm-actions">
+          <button
+            type="button"
+            class="button button-primary"
+            id="order-confirm-view-orders"
+            data-i18n="confirmViewOrders"
+          >
+            View My Orders
+          </button>
+          <button
+            type="button"
+            class="button button-outline"
+            id="order-confirm-close"
+            data-i18n="confirmDoneBtn"
+          >
+            Continue Browsing
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="toast-stack"
+      id="toast-stack"
+      aria-live="polite"
+      aria-atomic="false"
+    ></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
