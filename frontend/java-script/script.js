@@ -2767,12 +2767,12 @@ function attachCardDelegation(containerEl) {
     }
     const restaurantCard = target.closest("[data-restaurant-id]");
     if (restaurantCard) {
-      window.location.href = `./details.html?type=restaurant&id=${encodeURIComponent(restaurantCard.dataset.restaurantId)}`;
+      window.location.href = `./index.html?type=restaurant&id=${encodeURIComponent(restaurantCard.dataset.restaurantId)}`;
       return;
     }
     const offerCard = target.closest("[data-offer-id]");
     if (offerCard) {
-      window.location.href = `./details.html?type=meal&id=${encodeURIComponent(offerCard.dataset.offerId)}`;
+      window.location.href = `./index.html?type=meal&id=${encodeURIComponent(offerCard.dataset.offerId)}`;
     }
   };
 

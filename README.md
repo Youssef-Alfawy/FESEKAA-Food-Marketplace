@@ -22,6 +22,8 @@ FESEKAA is a full-stack food ordering and restaurant discovery web application t
 12. [Authentication & Security Architecture](#authentication--security-architecture)
 13. [Database Collections Overview](#database-collections-overview)
 14. [Application Screenshots (Light & Dark Modes)](#application-screenshots-light--dark-modes)
+15. [Phase 2 PDF Requirements Coverage](#phase-2-pdf-requirements-coverage)
+16. [GitHub Repository & Railway Deployment](#github-repository--railway-deployment)
 
 ---
 
@@ -37,7 +39,7 @@ Key Phase 2 capabilities include:
 - **Order History & Live Status Progression:** Orders (`FSK-XXXX`) use a simulated status progression (`Order Placed` -> `Preparing` -> `On the Way` -> `Delivered`) and generate persistent in-app notifications. This is an application-side status flow, not live restaurant or driver tracking.
 - **Favorites, Surprise Me & Visitor Reviews:** Persistent favorites for meals/restaurants, server-tracked Surprise Me (up to 3 reveals per user), and a visitor Restaurant Review submission form (`POST /api/reviews` + `GET /api/reviews`) that updates restaurant ratings.
 - **Catalog Management (CRUD):** Dedicated `#manage` management interface to create, edit, and delete Restaurants and Meals directly in MongoDB with full validation and feedback.
-- **Independent Details pages:** Restaurant and meal cards open `frontend/details.html?type=restaurant&id=...` or `?type=meal&id=...`. The page fetches the requested record by ID, so direct links and refreshes resolve independently of the main page's modal state.
+- **Integrated Details view:** Restaurant and meal cards open the same application shell through `frontend/index.html?type=restaurant&id=...` or `frontend/index.html?type=meal&id=...`. The entry module detects the query parameters and loads the dedicated details behavior, while the markup stays in `index.html`, styles stay in `Css/style.css`, and behavior stays in `java-script/details.js`.
 - **Persistent checkout reconciliation:** entering Checkout refreshes the signed-in user's cart from MongoDB before rendering, rather than trusting a potentially stale in-memory snapshot. Order creation reads only the authenticated user's persisted cart; stale client-submitted item arrays are not used as a fallback.
 - **Meal Details purchasing:** the standalone Meal Details page supports quantity selection (1–20), Add to Cart, and Buy Now. Buy Now persists the selection through the existing cart API and opens the existing checkout route.
 - **Restaurant menu cards:** Restaurant Details displays responsive meal cards with availability, price, detail navigation, and Add to Cart actions.
@@ -47,14 +49,17 @@ Key Phase 2 capabilities include:
 
 ## Team Members
 
-| Member | Full Name | Student ID | Role / Contribution |
-| :--- | :--- | :--- | :--- |
-| 1 | يوسف وليد السيد محمود | `2406247932` | Home/Landing UI, admin catalog management, Surprise Me, integration |
-| 2 | شهاب الدين محمد حجازي | `2406244831` | Authentication UI, users, sessions and authentication middleware |
-| 3 | زياد محمد عبدالنبي علي حسن | `2406241225` | Restaurant listing/details, reviews and ratings |
-| 4 | ماريا تامر حلمي | `2406246708` | Meal listing/details and favorites |
-| 5 | فرح شادي نبيل | `2406241797` | Cart, pricing, checkout and order creation |
-| 6 | كارول سامح فوزي | `2406246330` | Order history/status lifecycle and notifications |
+| No. | Full Name | Student ID |
+| :---: | :--- | :---: |
+| 1 | Youssef Walid Mahmoud | `2406247932` |
+| 2 | Shehab Mohamed Hegazy | `2406244831` |
+| 3 | Ziad Mohamed Hassan | `2406241225` |
+| 4 | Farah Shady Nabil | `2406241797` |
+| 5 | Maria Tamer Helmy | `2406246708` |
+| 6 | Carole Sameh Fawzy | `2406246330` |
+
+The detailed responsibilities below follow the team's Phase 1 / Phase 2 task-distribution document. Phase 1 covers Frontend responsibilities only. Phase 2 covers Backend responsibilities only. Frontend API service modules are client-side integration files, not Backend routes.
+
 
 
 ## Technologies Used
@@ -109,7 +114,6 @@ FESEKAA/
 │   ├── seed.js                        # Idempotent MongoDB seeder
 │   └── server.js                      # Express app & static frontend host
 ├── frontend/
-│   ├── details.html                 # Standalone restaurant/meal Details page
 │   ├── Css/
 │   │   └── style.css                  # Spice & Midnight Light & Dark mode styles
 │   ├── images/                        # Restaurant logos, dish photos & avatars
@@ -131,17 +135,14 @@ FESEKAA/
 │   │   ├── utils/
 │   │   │   ├── helpers.js
 │   │   │   └── uiConfig.js
-│   │   ├── details.js                 # API-backed standalone Details page
-│   │   ├── entry.js                   # App module entry point
+│   │   ├── details.js                 # API-backed integrated Details view
+│   │   ├── entry.js                   # Routes main app vs. integrated Details view
 │   │   ├── init.js                    # Pre-paint theme initialization (cookie only)
 │   │   └── script.js                  # Core frontend UI & Fetch integration
 │   ├── webfonts/                      # Bundled FontAwesome assets
-│   └── index.html                     # Single-page frontend shell
+│   └── index.html                     # Main app shell + integrated Details markup
 ├── docs/
 │   ├── screenshots/                   # Light & dark mode application screenshots
-│   ├── FESEKAA_Project_Setup_Guide_AR.docx
-│   ├── FESEKAA_Project_Setup_Guide_EN.docx
-│   ├── FESEKAA_Team_Task_Distribution_AR.docx
 │   ├── FESEKAA_Team_Task_Distribution_EN.docx
 │   ├── Final Color System Specification .docx
 │   └── Premium_Stays_FIGMA.pdf
@@ -246,66 +247,30 @@ Because `seed.js` uses `findOneAndUpdate(..., { upsert: true })` keyed on unique
 
 ---
 
-## Share the Website Online (Render + MongoDB Atlas)
+## Online Deployment (Railway + MongoDB Atlas)
 
-**Important:** Uploading source code to GitHub does not run the backend or provide a database. To let friends use FESEKAA from their own devices, deploy the complete application and connect it to a cloud MongoDB database.
+FESEKAA is published online through **Railway**. The public application URL is:
 
-This project is configured for a **single Render web service**: Express serves the frontend and `/api` from the same public HTTPS domain. This avoids cross-domain session-cookie and CORS problems.
+- **Live website:** https://fesekaa-food-marketplace-production.up.railway.app
+- **GitHub repository:** https://github.com/Youssef-Alfawy/FESEKAA-Food-Marketplace
 
-### 1. Create a cloud MongoDB database
-1. Create a MongoDB Atlas cluster.
-2. Create a database user and a strong password.
-3. In Atlas Network Access, allow the Render service to connect (for a student demo, `0.0.0.0/0` is commonly used; use a strong database password and do not share it).
-4. Copy the Atlas connection string and replace the password placeholder. Use database name `fesekaa`, for example:
-   `mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/fesekaa?retryWrites=true&w=majority`
+The project source is maintained in the public GitHub repository, and Railway is used to build and host the application so it can be opened through a public HTTPS link without running the project locally. The deployed application uses the production environment configuration supplied to the Railway service. MongoDB provides the persistent database; the production `MONGODB_URI` must point to the cloud database configured for the deployment.
 
-### 2. Upload the project source
-Upload the `FESEKAA` project folder to a Git repository that you control. Do not upload `backend/.env`, `node_modules`, or credentials. The root `.gitignore` excludes these sensitive/generated files. Keep `.gitignore`; it is a safety file, not a deployment dependency.
+### Deployment and submission notes
 
-### 3. Create the Render service
-1. In Render, choose **New + → Blueprint** and connect the repository.
-2. Render detects the root `render.yaml`. The service is intentionally configured with the repository root as its working directory so both `backend/` and `frontend/` are included.
-3. In the service environment settings, set:
-   - `MONGODB_URI`: your MongoDB Atlas connection string.
-   - `SEED_ADMIN_PASSWORD`: a strong password of at least 8 characters for the seeded admin account.
-   - `SESSION_SECRET`: keep the generated secret created by the Blueprint.
-   - `NODE_ENV`: `production`.
-   - `COOKIE_SAMESITE`: `lax` (the frontend and API use the same domain).
-4. Deploy and wait for the service to become **Live**.
+1. The complete project source (`backend/`, `frontend/`, documentation and root files) is uploaded to the GitHub repository above.
+2. The GitHub repository is connected to Railway for deployment.
+3. Railway builds and runs the Node.js/Express application and provides the public `up.railway.app` domain shown above.
+4. Production environment variables are configured in Railway's service settings rather than committed to GitHub. These include the MongoDB connection string and a private session secret; admin seed credentials should also remain private.
+5. The live website can be shared using the Railway URL. Visitors do not need to install Node.js or MongoDB to open the hosted application.
 
-### 4. Seed the online database once
-From your own Windows computer, open CMD in `FESEKAA/backend`, then temporarily point the seed command to the Atlas database.
-
-PowerShell:
-```powershell
-$env:MONGODB_URI="YOUR_MONGODB_ATLAS_CONNECTION_STRING"
-$env:SEED_ADMIN_PASSWORD="YOUR_STRONG_ADMIN_PASSWORD"
-npm run seed
-Remove-Item Env:MONGODB_URI
-Remove-Item Env:SEED_ADMIN_PASSWORD
-```
-
-CMD:
-```bat
-set "MONGODB_URI=YOUR_MONGODB_ATLAS_CONNECTION_STRING"
-set "SEED_ADMIN_PASSWORD=YOUR_STRONG_ADMIN_PASSWORD"
-npm run seed
-set MONGODB_URI=
-set SEED_ADMIN_PASSWORD=
-```
-
-This inserts the restaurants, meal offers, featured reviews, and configured admin account into Atlas. The seed is idempotent and can be safely repeated. Keep the connection string and admin password private.
-
-### 5. Verify and share
-Open `https://YOUR-SERVICE.onrender.com/api/health`. A healthy response must include:
-- `"ok": true`
-- `"dbConnected": true`
-
-Then share `https://YOUR-SERVICE.onrender.com` with friends. They do not need Node.js, MongoDB, or a local server.
+**Important security note:** Never place the real MongoDB URI, database password, `SESSION_SECRET`, admin password, or `.env` file in this README or in the public repository. Keep secrets in Railway's Variables settings and keep `backend/.env` local only.
 
 ### Local use versus online use
-- **Local Windows development:** run MongoDB locally, create `backend/.env`, run `npm install`, then `npm run dev` from `backend`. The default API port is `5000`; open `http://localhost:5000` (not the HTML file directly).
-- **Online demo:** the hosted Render URL uses the Render-assigned port automatically and the cloud Atlas database. Do not hard-code `5000` or `5055` in the hosted environment.
+
+- **Local development:** create `backend/.env` from `backend/.env.example`, configure a local MongoDB instance or your own Atlas URI, then run `npm install`, `npm run seed`, and `npm run dev` from `backend/`. Open `http://localhost:5000`.
+- **Online demo:** use the Railway URL above. Railway supplies the production port; do not hard-code the local port `5000` in production settings.
+- **Database persistence:** production data is stored in the MongoDB database configured by the Railway `MONGODB_URI`. Seeding the hosted database is a separate operation and should only be done intentionally against the production database.
 
 ---
 
@@ -421,6 +386,28 @@ Base URL: `http://localhost:5000/api`
 
 ---
 
+
+## Phase 2 PDF Requirements Coverage
+
+This section maps the Fall 2026 **Web Programming Project Requirement — Phase 2** PDF to the corresponding FESEKAA implementation and documentation.
+
+| Official PDF requirement | FESEKAA implementation / evidence |
+|---|---|
+| **Part 1 — Project Structure:** submit one project folder containing `backend/` and `frontend/`; run `npm install`, `npm run seed`, then `npm run dev`; do not submit `node_modules`. | The repository contains separate `backend/` and `frontend/` folders. Setup commands are documented above. `.gitignore` excludes dependencies and local environment files. |
+| **Part 2 — Database:** at least two Mongoose collections; at least five suitable fields per model with required fields; seed at least ten realistic main-collection documents. | Mongoose models are in `backend/models/`; seed data and seeding logic are in `backend/data.js` and `backend/seed.js`. The catalog seed contains 17 restaurants, 78 meals and 6 featured reviews. The database overview and model descriptions are documented above. |
+| **Part 3 — API:** list/create/read/update/delete operations for the main collection; GET and POST for the second collection; clear `400` and `404` errors. | Express routes are organized in `backend/routes/` and mounted by `backend/server.js`. The complete endpoint/method/authentication table appears in [Complete API Routes Documentation](#complete-api-routes-documentation). Restaurant and meal routes include catalog CRUD; review routes provide public GET/POST operations. Validation and error responses are described in the API section. |
+| **Part 4 — Connect Your Pages:** use `fetch()` rather than hard-coded data; load landing-page cards from the API; provide listing and item details; provide management CRUD; provide a form for the second collection. | Frontend service modules call the REST API with Fetch API. Landing/catalog, restaurant and meal Details, Manage Catalog, and review submission workflows are connected to backend routes. The Details view is now integrated into `index.html` and uses `?type=restaurant&id=...` or `?type=meal&id=...`. |
+| **Important:** use Node.js, Express and MongoDB; preserve the Phase 1 Figma design in light and dark modes; data must remain after server restart. | The application uses Node.js, Express, MongoDB and Mongoose. Light/Dark themes are retained. Persistent application records are stored in MongoDB rather than only in browser memory. |
+| **Part 5 — Teamwork:** same team as Phase 1; each member contributes and can explain their work; include README. | Team members and their contributions are listed in the Team Members and Detailed Task Distribution sections. The English team task-distribution document is included in `docs/` and summarizes the detailed Phase 1 / Phase 2 ownership. |
+| **Part 6 — Submission:** public GitHub repository; exclude `node_modules` and `.env`; README includes project description, team, tech stack, setup, API routes and light/dark screenshots. | The public repository and Railway deployment links are provided below. `.gitignore` excludes private/generated files. This README includes the requested project description, team, stack, setup, API routes and screenshots. |
+
+### GitHub Repository & Railway Deployment
+
+- **Public source repository:** https://github.com/Youssef-Alfawy/FESEKAA-Food-Marketplace
+- **Hosted application on Railway:** https://fesekaa-food-marketplace-production.up.railway.app
+
+The source code was uploaded to GitHub, and the application was also deployed using Railway. The GitHub link is for reviewing the project source; the Railway link is for opening the running website.
+
 ## Application Screenshots (Light & Dark Modes)
 
 ### Welcome Screen — Light Mode
@@ -439,14 +426,16 @@ Base URL: `http://localhost:5000/api`
 ![FESEKAA Order Confirmation Modal](./docs/screenshots/order-confirmation.png)
 
 
-## Independent Details pages
+## Integrated Restaurant & Meal Details
 
-Restaurant and meal cards link to a standalone Details page. Examples (replace the IDs with real MongoDB IDs):
+The former standalone `frontend/details.html` page has been removed. Its markup is integrated into `frontend/index.html`, its CSS is stored in `frontend/Css/style.css`, and its page behavior remains in `frontend/java-script/details.js`. The `frontend/java-script/entry.js` module checks the URL query parameters and loads either the main application script or the details controller.
 
-- `http://localhost:5000/details.html?type=restaurant&id=RESTAURANT_ID`
-- `http://localhost:5000/details.html?type=meal&id=MEAL_ID`
+Use these routes (replace the IDs with real MongoDB IDs):
 
-The page requests the record from the API on each load; it does not depend on a previous modal or in-memory selection. Existing modal-based details used by in-app workflows are retained.
+- `http://localhost:5000/index.html?type=restaurant&id=RESTAURANT_ID`
+- `http://localhost:5000/index.html?type=meal&id=MEAL_ID`
+
+The details controller fetches the requested record by ID, so a direct link or page refresh can load the requested restaurant or meal without relying on a previous modal selection. Navigation links in the application now point to these `index.html` routes; no `details.html` file is required.
 
 ## Windows quick-start guide and audit documents
 
@@ -464,69 +453,200 @@ See [`WINDOWS_RUNNING_GUIDE.md`](./WINDOWS_RUNNING_GUIDE.md) for first-time setu
 
 ## Team Members & Detailed Task Distribution
 
-| No. | Team Member | Student ID | Primary Ownership |
-|---:|---|---|---|
-| 1 | Youssef Waleed El-Sayed Mahmoud | 2406247932 | Home/Landing UI, admin catalog CRUD, Surprise Me, integration |
-| 2 | Shehab El-Din Mohamed Hegazy | 2406244831 | Authentication, users, sessions |
-| 3 | Ziad Mohamed Abdelnaby Ali Hassan | 2406241225 | Customer-facing restaurants, reviews, ratings |
-| 4 | Maria Tamer Helmy | 2406246708 | Customer-facing meals, favorites |
-| 5 | Farah Shady Nabil | 2406241797 | Cart, pricing, checkout, order creation |
-| 6 | Carol Sameh Fawzy | 2406246330 | Order history/status lifecycle, notifications |
+The following allocation records the feature ownership, implementation areas, file-level responsibilities, and coordination boundaries for all six team members. The file paths refer to the project structure included in this repository. Central files may be shared; ownership is defined by feature area, function, or HTTP method rather than exclusive ownership of the entire file.
 
-### Official Phase 1 scope (Frontend only)
+### 1. Youssef Walid Mahmoud — Student ID: 2406247932
 
-Phase 1 consists of the Figma-matched Landing Page, Light/Dark Mode, at least three additional pages, HTML5, CSS3, JavaScript, and responsive UI. Backend development is not part of the official Phase 1 scope. Any extra pages or interactions are internal additional work.
+**Phase 1 — Frontend Responsibilities**
 
-### Phase 1 allocation
+- Home / Landing Page, Hero, featured restaurants and meals, categories, navigation, Light/Dark Mode, responsive layout, and consistency with the Figma design.
+- `frontend/index.html` — home, hero, navigation, featured content, and category markup.
+- `frontend/Css/style.css` — hero, home sections, shared navigation, theme tokens, and responsive media queries.
+- `frontend/java-script/script.js` — `renderEditorialSections()`, `renderCategories()`, `initializeNavigation()`, `navigateToView()`, `applyTheme()`, and `initializeTheme()`.
+- `frontend/java-script/services/theme.js` — theme state and controls.
+- `frontend/java-script/utils/uiConfig.js` and `frontend/java-script/i18n/localization.js` — shared UI configuration and localization where required.
 
-- **Youssef:** Home/Landing Page, hero, categories, featured restaurants/meals, navigation, themes, responsive behavior, shared UI and final frontend integration. Additional internal work includes extra sections/pages, animations, Surprise Me UI, visual consistency, integration and responsive QA.
-- **Shehab:** Login and Registration UI, forms, password visibility, client-side validation, loading/error/success states and guest/authenticated UI.
-- **Ziad:** Restaurant listing/cards, search/filter/sort where supported, Restaurant Details, restaurant meals and reviews UI.
-- **Maria:** Meal listing/cards, Meal Details, meal search and Favorites UI.
-- **Farah:** Cart, quantities, restaurant grouping, totals, Checkout, delivery information and Cash on Delivery UI.
-- **Carol:** My Orders, order details/status tracker and Notifications UI.
+**Phase 2 — Backend Responsibilities**
 
-### Phase 2 allocation (Backend)
+- Restaurant Admin CRUD: create, update, and delete handlers only.
+  - `backend/routes/restaurantRoutes.js` — `POST /api/restaurants`, `PUT /api/restaurants/:id`, and `DELETE /api/restaurants/:id`. Ziad owns the customer-facing GET handlers in this shared file.
+- Meal Admin CRUD: create, update, and delete handlers only.
+  - `backend/routes/mealRoutes.js` — `POST /api/meals`, `PUT /api/meals/:id`, and `DELETE /api/meals/:id`. Maria owns the customer-facing GET handlers in this shared file.
+- Surprise Me API and the three-reveal limit per user.
+  - `backend/routes/authRoutes.js` — `POST /api/auth/surprise` only. Shehab owns registration, login, logout, session, and profile handlers in this shared file. The attempt counter is persisted in `backend/models/User.js`; changes must be coordinated with Shehab.
 
-- **Youssef:** Admin restaurant/meal CRUD (`POST`, `PUT`, `DELETE` in the existing route files), `/api/auth/surprise` with a maximum of three reveals per user, API coordination and final integration.
-- **Shehab:** `User.js`, registration/login/logout/session/current-user routes, password hashing, session handling and authentication middleware.
-- **Ziad:** Restaurant customer-facing `GET` routes, `Restaurant.js`, `Review.js`, review routes and rating aggregation.
-- **Maria:** Meal customer-facing `GET` routes, `Meal.js`, `Favorite.js`, favorites routes and duplicate/ownership validation.
-- **Farah:** `Cart.js`, cart routes, cart pricing/quantity/availability validation and `POST /api/orders` checkout order creation.
-- **Carol:** `Order.js`, order history/detail/status routes, `Notification.js`, notification routes and post-checkout lifecycle.
+**Additional Responsibilities / Coordination**
 
-### Actual file ownership and shared-file boundaries
+- Coordinate Frontend/Backend integration and API contracts.
+- Coordinate shared UI consistency, animations, and additional interactions.
+- Review integration conflicts, coordinate Git merges, and plan shared-file sequencing.
+- Coordinate final responsive and regression testing. Each feature owner remains responsible for testing their own feature.
+- The supplied task-distribution document does not provide a workload-hour estimate for Youssef. Implementation work and integration/coordination work should be estimated and recorded as separate work packages rather than assigning an unsupported total.
 
-The current frontend is not separated into one file per page. The main application markup is in `frontend/index.html`; most application views and interactions are in `frontend/java-script/script.js`; global styles are in `frontend/Css/style.css`. The standalone details page is `frontend/details.html` with behavior in `frontend/java-script/details.js`. API client modules are in `frontend/java-script/services/`.
+### 2. Shehab Mohamed Hegazy — Student ID: 2406244831
 
-Backend files are organized as follows:
+**Phase 1 — Frontend Responsibilities**
 
-- `backend/server.js`, `backend/config/db.js`
-- `backend/models/` — `User.js`, `Restaurant.js`, `Meal.js`, `Review.js`, `Cart.js`, `Order.js`, `Favorite.js`, `Notification.js`
-- `backend/routes/` — `authRoutes.js`, `restaurantRoutes.js`, `mealRoutes.js`, `reviewRoutes.js`, `cartRoutes.js`, `orderRoutes.js`, `favoriteRoutes.js`, `notificationRoutes.js`
-- `backend/middleware/authMiddleware.js`
-- `backend/utils/validators.js`
-- `backend/data.js`, `backend/seed.js`
+- Login and Registration UI, forms, password visibility, client-side validation, feedback/loading states, and guest/authenticated-user interface.
+- `frontend/index.html` — `#auth-screen`, login/registration forms, fields, error containers, and appearance selector.
+- `frontend/Css/style.css` — Authentication section and login/registration responsive styles.
+- `frontend/java-script/script.js` — `openAuthScreen()`, `initializeAuthHandlers()`, `setAuthMode()`, `validateAuthField()`, `bindPasswordToggle()`, and `updateAuthSubmitState()`.
 
-Some route files are shared and must be edited by ownership region, not concurrently:
-- `restaurantRoutes.js`: Ziad owns customer `GET`; Youssef owns admin `POST/PUT/DELETE`.
-- `mealRoutes.js`: Maria owns customer `GET`; Youssef owns admin `POST/PUT/DELETE`.
-- `authRoutes.js`: Shehab owns auth/session routes; Youssef owns `/surprise`.
-- `orderRoutes.js`: Farah owns `POST` checkout creation; Carol owns order retrieval and lifecycle operations.
+**Phase 2 — Backend Responsibilities**
 
-### Backend workload estimate
+- User model, registration/login/logout/session/current-user/profile APIs, password hashing, and session handling.
+- `backend/models/User.js` — user schema, password-hashing hook, and `comparePassword()`.
+- `backend/routes/authRoutes.js` — `POST /register`, `POST /login`, `POST /logout`, `GET /session`, `GET /me`, and `PUT /me`. Youssef separately owns `POST /surprise`.
+- `backend/middleware/authMiddleware.js` — `attachSessionUser`, `requireAuth`, and `requireAdmin`. Coordinate the admin authorization contract with Youssef.
+- `backend/utils/validators.js` — shared validation helpers used by authentication and other routes; coordinate changes before editing.
 
-These are planning estimates, not measured hours. Youssef is excluded because of additional integration duties.
+**Additional Responsibilities / Coordination**
 
-| Member | Estimated hours | Main effort |
-|---|---:|---|
-| Shehab | 42 | Authentication, sessions, security and tests |
-| Ziad | 43 | Restaurants, reviews, ratings and tests |
-| Maria | 42 | Meals, favorites and consistency tests |
-| Farah | 45 | Cart, pricing and multi-restaurant checkout |
-| Carol | 43 | Order lifecycle, notifications and tests |
+- Own authentication and authorization tests.
+- Verify guest access, duplicate email, invalid input, session persistence, logout, and protected-route behavior.
 
-Farah's estimate is slightly higher because checkout and pricing require additional edge-case verification. Peer review and domain-specific test ownership help keep the five workloads close.
+### 3. Ziad Mohamed Hassan — Student ID: 2406241225
+
+**Phase 1 — Frontend Responsibilities**
+
+- Restaurant listing/cards/details UI, restaurant search/filters/sorting, restaurant meals, reviews display, and review-submission UI.
+- `frontend/index.html` — restaurant listing/search/filter areas, restaurant details containers, and review form markup.
+- `frontend/Css/style.css` — restaurant cards, listing/details, and review sections.
+- `frontend/java-script/script.js` — `createRestaurantCardHTML()`, `renderRestaurants()`, `initializeDiscoveryControls()`, `renderCommunityReviewsList()`, `initializeReviewForm()`, and `openRestaurantDetailModal()`.
+- `frontend/java-script/details.js` — `renderRestaurant()` for the Restaurant Details view, now integrated into `index.html`.
+- `frontend/java-script/services/restaurantService.js` and `frontend/java-script/services/reviewService.js` — Frontend API client modules supporting these views.
+
+**Phase 2 — Backend Responsibilities**
+
+- Restaurant data model and customer-facing restaurant read/search/filter APIs.
+  - `backend/models/Restaurant.js` — restaurant schema and fields. Youssef owns the admin write handlers that use this schema.
+  - `backend/routes/restaurantRoutes.js` — `GET /api/restaurants` and `GET /api/restaurants/:id` only. Youssef owns `POST`, `PUT`, and `DELETE` in the same shared route file.
+- Review model, review read/create APIs, and restaurant rating aggregation.
+  - `backend/models/Review.js`.
+  - `backend/routes/reviewRoutes.js` — `GET /api/reviews` and `POST /api/reviews`, including review validation and rating-update logic.
+
+**Additional Responsibilities / Coordination**
+
+- Agree on Restaurant schema fields and response shape with Youssef before admin CRUD changes.
+- Coordinate restaurant references and rating fields with Maria where meal cards display restaurant data.
+
+### 4. Maria Tamer Helmy — Student ID: 2406246708
+
+**Phase 1 — Frontend Responsibilities**
+
+- Meal listing/cards/details UI, meal search, meal details, meals by restaurant, Favorites interface, and empty states.
+- `frontend/index.html` — meal listing/grid, Favorites view, and related containers.
+- `frontend/Css/style.css` — meal cards, meal listing, and Favorites view styles.
+- `frontend/java-script/script.js` — `createOfferCardHTML()`, `renderMeals()`, `renderFavoritesView()`, `initializeFavoritesView()`, and `openOfferDetailModal()`.
+- `frontend/java-script/details.js` — `renderMeal()` for the Meal Details view, now integrated into `index.html`.
+- `frontend/java-script/services/mealService.js` and `frontend/java-script/services/favoriteService.js` — Frontend API client modules supporting these views.
+
+**Phase 2 — Backend Responsibilities**
+
+- Meal model and customer-facing meal read/search/filter APIs.
+  - `backend/models/Meal.js` — meal schema. Youssef owns the admin write handlers that use this schema.
+  - `backend/routes/mealRoutes.js` — `GET /api/meals` and `GET /api/meals/:id` only. Youssef owns `POST`, `PUT`, and `DELETE` in the same shared route file.
+- Favorites model and authenticated add/remove/list operations.
+  - `backend/models/Favorite.js`.
+  - `backend/routes/favoriteRoutes.js` — `GET /api/favorites`, `POST /api/favorites`, and `DELETE /api/favorites/:id`, including duplicate and ownership checks.
+
+**Additional Responsibilities / Coordination**
+
+- Agree on Meal schema fields and response shape with Youssef.
+- Coordinate Restaurant references with Ziad.
+- Test duplicate favorites and deleted/unavailable meals.
+
+### 5. Farah Shady Nabil — Student ID: 2406241797
+
+**Phase 1 — Frontend Responsibilities**
+
+- Shopping Cart, restaurant grouping, quantities, item removal, subtotal/delivery/total calculations, Checkout, delivery form, Cash on Delivery, and confirmation UI.
+- `frontend/index.html` — Cart and Checkout view markup and confirmation overlay.
+- `frontend/Css/style.css` — Cart, quantity stepper, Checkout, and order-confirmation styles.
+- `frontend/java-script/script.js` — `renderCartView()`, `initializeCartView()`, `applyCartResult()`, `renderCheckoutView()`, and `showOrderConfirmation()`.
+- `frontend/java-script/services/cartService.js` — Frontend Cart API client.
+
+**Phase 2 — Backend Responsibilities**
+
+- Persistent Cart model and Cart APIs, quantity/availability checks, and server-side Cart totals.
+  - `backend/models/Cart.js`.
+  - `backend/routes/cartRoutes.js` — `GET`, `POST`, `PUT`, and `DELETE /api/cart`, including restaurant-specific Cart removal.
+- Checkout order creation from the authenticated user's persisted Cart, splitting orders by restaurant and clearing the Cart after successful checkout.
+  - `backend/routes/orderRoutes.js` — `POST /api/orders` only. Carole owns order retrieval/update and lifecycle operations in the same shared file.
+  - `backend/models/Order.js` is owned by Carole. Farah must use the agreed Order schema contract and must not change the schema unilaterally.
+
+**Additional Responsibilities / Coordination**
+
+- Own Cart/Checkout edge-case tests: quantity bounds, unavailable meals/restaurants, server-side prices, delivery fee per restaurant, multi-restaurant order splitting, and failed checkout without clearing the Cart.
+
+### 6. Carole Sameh Fawzy — Student ID: 2406246330
+
+**Phase 1 — Frontend Responsibilities**
+
+- My Orders/history/details, status/progress tracker, notifications panel, read/unread state, empty states, and responsive behavior.
+- `frontend/index.html` — Orders view, notification panel, and related controls.
+- `frontend/Css/style.css` — Orders/timeline and notification styles.
+- `frontend/java-script/script.js` — `renderOrdersView()`, `openOrderDetailsModal()`, `renderNotificationsList()`, `initializeNotificationsUI()`, and `syncOrdersAndNotificationsFromServer()`.
+- `frontend/java-script/services/orderService.js` and `frontend/java-script/services/notificationService.js` — Frontend API client modules supporting these views.
+
+**Phase 2 — Backend Responsibilities**
+
+- Order model and order history/details/status lifecycle APIs.
+  - `backend/models/Order.js`.
+  - `backend/routes/orderRoutes.js` — `GET /api/orders`, `GET /api/orders/:id`, `PUT /api/orders/:id`, and order-status/lifecycle synchronization. Farah owns `POST /api/orders` checkout creation.
+- Notification model, list/read/clear APIs, and duplicate-notification prevention.
+  - `backend/models/Notification.js`.
+  - `backend/routes/notificationRoutes.js` — `GET`, `POST`, `PUT`, and `DELETE /api/notifications`. Coordinate initial checkout notification creation inside `POST /api/orders` with Farah.
+
+**Additional Responsibilities / Coordination**
+
+- Agree on Order schema and status values with Farah.
+- Test order ownership, admin-only status updates, notification ownership/read state, and duplicate event handling.
+
+### Workload Comparison
+
+The supplied hour figures are planning estimates from the original task-distribution document; they are not recorded or measured hours.
+
+| Member | Planning estimate | Main effort |
+| :--- | :---: | :--- |
+| Shehab | 42 hours | Authentication, sessions, authorization, and validation |
+| Ziad | 43 hours | Restaurants, reviews, ratings, and tests |
+| Maria | 42 hours | Meals, favorites, and consistency tests |
+| Farah | 45 hours | Cart, pricing, and multi-restaurant checkout |
+| Carole | 43 hours | Order lifecycle, notifications, and tests |
+| Youssef | Not supplied | Additional home/theme scope, admin CRUD, Surprise Me, integration, and coordination; estimate separately |
+
+The distribution document identifies Youssef's additional implementation and coordination scope but does not provide an hour estimate. No measured total should be inferred for him.
+
+### Shared-File Boundaries
+
+| Shared file | Split ownership | Coordination rule |
+| :--- | :--- | :--- |
+| `backend/routes/restaurantRoutes.js` | Ziad: customer `GET` and `GET /:id`; Youssef: admin `POST`, `PUT`, and `DELETE` | Agree on Restaurant schema and response shape before changes. |
+| `backend/routes/mealRoutes.js` | Maria: customer `GET` and `GET /:id`; Youssef: admin `POST`, `PUT`, and `DELETE` | Agree on Meal schema and Restaurant reference before changes. |
+| `backend/routes/authRoutes.js` | Shehab: authentication/session/profile; Youssef: `POST /surprise` | Avoid simultaneous edits; perform a joint review before merge. |
+| `backend/routes/orderRoutes.js` | Farah: checkout `POST`; Carole: `GET`, `GET /:id`, `PUT`, and lifecycle | Freeze the Order schema/status contract before integration. |
+| `frontend/index.html`, `frontend/Css/style.css`, and `frontend/java-script/script.js` | Feature-scoped UI areas in central shared files | Use separate branches, small commits, and review before merge. |
+| `backend/server.js` | Shared integration file; Youssef coordinates changes | No route-mount/configuration changes without review and an impact notice. |
+
+### Technical and Fairness Notes
+
+- The base distribution follows the current code organization. Several route files are intentionally shared and must be divided by handler or HTTP method.
+- Youssef's scope includes Home/Landing, theme and responsive UI, admin CRUD for restaurants and meals, Surprise Me, integration, merge coordination, and regression QA. This is broader than the other listed allocations and should not be treated as equal to the 42–45 hour estimates without a separate workload record.
+- Farah owns `POST /api/orders` checkout creation from Cart; Carole owns order retrieval/update and lifecycle operations. Carole owns the `Order.js` schema; Farah implements against the agreed schema contract.
+- The supplied distribution does not assign a specific owner for automated test infrastructure or ongoing seed-catalog maintenance in `backend/data.js` / `backend/seed.js`. The team should agree on these tasks without silently moving existing feature responsibilities.
+- Each member tests their own feature. Youssef coordinates integration/regression testing but should not become the sole tester for every feature.
+
+### Team Rules
+
+1. Phase 1: implement Frontend UI responsibilities only; do not record Backend tasks as Phase 1 work.
+2. Phase 2: implement Backend Models and Routes according to the ownership above. Any later UI/API wiring remains a separately identified Frontend integration task.
+3. Use one feature branch per member. Do not edit the same shared file concurrently.
+4. Notify every API consumer before changing a Model or response contract.
+5. Each member tests valid and invalid input and relevant `400`, `401`, `403`, and `404` cases for their APIs.
+6. Do not merge a feature until code review, syntax checks, and test instructions are recorded.
+7. Track planning estimates separately from actual hours; the estimates above are not timesheets.
+
 
 ## Installation and Running the Project
 
@@ -655,12 +775,15 @@ The GitHub-ready project intentionally excludes `backend/.env` and every `node_m
 
 ## Project Documentation Files
 
-- [Arabic Team Task Distribution](./docs/FESEKAA_Team_Task_Distribution_AR.docx)
-- [English Team Task Distribution](./docs/FESEKAA_Team_Task_Distribution_EN.docx)
-- [Arabic Windows/macOS Setup Guide](./docs/FESEKAA_Project_Setup_Guide_AR.docx)
-- [English Windows/macOS Setup Guide](./docs/FESEKAA_Project_Setup_Guide_EN.docx)
-- [Color System Specification](./docs/Final%20Color%20System%20Specification%20.docx)
-- [Figma Design Reference](./docs/Premium_Stays_FIGMA.pdf)
+The `docs/` folder contains only the documentation and design references currently included with the project:
+
+- [English Team Task Distribution](./docs/FESEKAA_Team_Task_Distribution_EN.docx) — detailed Phase 1 Frontend and Phase 2 Backend responsibilities, file ownership, shared-file boundaries, workload estimates, and team coordination rules.
+- [Final Color System Specification](./docs/Final%20Color%20System%20Specification%20.docx) — the project's visual color-system reference.
+- [Figma Design Reference](./docs/Premium_Stays_FIGMA.pdf) — the supplied design reference.
+- `docs/screenshots/` — application screenshots used in this README to show Light Mode, Dark Mode, and key interface states.
+
+The setup guides and Arabic task-distribution document are not listed as project deliverables in the current `docs/` folder. Local setup instructions are provided directly in this README and in `WINDOWS_RUNNING_GUIDE.md`.
+
 - [Change and Verification Report](./FINAL_TESTING_REPORT.md)
 
 
@@ -671,4 +794,4 @@ For local Windows development, create `backend/.env` from `backend/.env.example`
 
 ## Final UI consistency update
 
-The meal/restaurant details page now uses the same FESEKAA desktop navigation layout as the home page (brand, five navigation links, notification, cart, theme, and account controls). The extra “Back to FESEKAA” button previously displayed below the footer has been removed; the footer remains unchanged.
+The integrated meal/restaurant Details view now uses the same FESEKAA desktop navigation layout as the home page (brand, five navigation links, notification, cart, theme, and account controls). The extra “Back to FESEKAA” button previously displayed below the footer has been removed; the footer remains unchanged.

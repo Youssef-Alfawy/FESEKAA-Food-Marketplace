@@ -15,9 +15,19 @@
     return;
   }
 
+  var params = new URLSearchParams(window.location.search);
+  var isDetailsRoute = params.has("type") || params.has("id");
+
   var entryScript = document.createElement("script");
   entryScript.type = "module";
-  entryScript.src = "./java-script/script.js";
+
+  if (isDetailsRoute) {
+    document.documentElement.classList.add("details-route", "details-page");
+    entryScript.src = "./java-script/details.js";
+  } else {
+    entryScript.src = "./java-script/script.js";
+  }
+
   document.head.appendChild(entryScript);
 })();
 // Application entry point loader - End

@@ -9,6 +9,17 @@ const type = params.get("type");
 const id = params.get("id");
 const cartCount = document.getElementById("details-cart-count");
 
+document.body.classList.add("details-page");
+const detailsYear = document.getElementById("details-year");
+if (detailsYear) detailsYear.textContent = String(new Date().getFullYear());
+
+document.getElementById("details-theme-toggle")?.addEventListener("click", function () {
+  const dark = !document.documentElement.classList.contains("dark-mode");
+  document.documentElement.classList.toggle("dark-mode", dark);
+  document.body.classList.toggle("dark-mode", dark);
+  window.__FESEKAA_PREBOOT__?.writeThemeCookie(dark ? "dark" : "light");
+});
+
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -168,7 +179,7 @@ async function renderRestaurant() {
     <p id="details-action-message" class="details-action-message" aria-live="polite"></p>`;
 
   root.querySelectorAll("[data-meal-card]").forEach((card) => {
-    const openMeal = () => { window.location.href = `./details.html?type=meal&id=${encodeURIComponent(card.dataset.mealCard)}`; };
+    const openMeal = () => { window.location.href = `./index.html?type=meal&id=${encodeURIComponent(card.dataset.mealCard)}`; };
     card.addEventListener("click", (event) => {
       if (event.target.closest("button")) return;
       openMeal();
@@ -202,7 +213,7 @@ async function renderMeal() {
       <p><span class="status-badge ${available ? "status-success" : "status-error"}">${available ? "Available to order" : "Currently unavailable"}</span></p>
       ${meal.allergyInfo ? `<p class="notice-box notice-warning">Allergy information: ${escapeHTML(meal.allergyInfo)}</p>` : ""}
       <div class="standalone-actions"><div class="meal-quantity-control" aria-label="Meal quantity"><button type="button" id="quantity-minus" aria-label="Decrease quantity">−</button><output id="meal-quantity">1</output><button type="button" id="quantity-plus" aria-label="Increase quantity">+</button></div></div>
-      <div class="standalone-actions"><button type="button" class="button button-primary" id="details-add-cart" ${available ? "" : "disabled"}><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to Cart</button><button type="button" class="button button-outline" id="details-buy-now" ${available ? "" : "disabled"}><i class="fa-solid fa-bolt" aria-hidden="true"></i> Buy Now</button><a class="button button-outline" href="./details.html?type=restaurant&id=${encodeURIComponent(restaurant._id || restaurant.id || "")}">View restaurant</a></div>
+      <div class="standalone-actions"><button type="button" class="button button-primary" id="details-add-cart" ${available ? "" : "disabled"}><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Add to Cart</button><button type="button" class="button button-outline" id="details-buy-now" ${available ? "" : "disabled"}><i class="fa-solid fa-bolt" aria-hidden="true"></i> Buy Now</button><a class="button button-outline" href="./index.html?type=restaurant&id=${encodeURIComponent(restaurant._id || restaurant.id || "")}">View restaurant</a></div>
       <p id="details-action-message" class="details-action-message" aria-live="polite"></p>
     </div></div>`;
   let quantity = 1;
