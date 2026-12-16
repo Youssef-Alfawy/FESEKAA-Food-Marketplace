@@ -2538,6 +2538,7 @@ function createOfferCardHTML(offer) {
   return `
     <article class="meal-card" data-offer-id="${safeOfferId}" tabindex="0" role="button" aria-label="${safeMealName} · ${safeRestaurant} · ${safePrice}">
       <div class="meal-image">
+        ${offer.isSpecial === true ? `<span class="special-meal-badge"><i class="fa-solid fa-star" aria-hidden="true"></i> SPECIAL</span>` : ""}
         <button
           type="button"
           class="fav-icon-btn ${isFav ? "is-favorite" : ""}"
@@ -2886,7 +2887,7 @@ async function openRestaurantDetailModal(restaurantId) {
           <div class="modal-meal-row">
             <img src="${escapeHTML(offer.mealImage)}" alt="${escapeHTML(offer.mealName)}" />
             <div class="modal-meal-info">
-              <strong>${escapeHTML(offer.mealName)}</strong>
+              <strong>${escapeHTML(offer.mealName)} ${offer.isSpecial === true ? `<span class="special-meal-badge special-meal-badge-inline"><i class="fa-solid fa-star" aria-hidden="true"></i> SPECIAL</span>` : ""}</strong>
               <span>${escapeHTML(offer.categories.join(" · "))}</span>
             </div>
             <span class="modal-offer-price">${escapeHTML(money(offer.price))}</span>
@@ -3026,6 +3027,7 @@ async function openOfferDetailModal(mealId) {
   const bodyHTML = `
     <div class="meal-detail-media">
       <img src="${escapeHTML(offer.mealImage)}" alt="${escapeHTML(offer.mealName)}" />
+      ${offer.isSpecial === true ? `<span class="special-meal-badge special-meal-badge-detail"><i class="fa-solid fa-star" aria-hidden="true"></i> SPECIAL</span>` : ""}
       <div class="meal-detail-badges">
         ${offer.categories.map((cat) => `<span class="meal-category">${escapeHTML(cat)}</span>`).join("")}
         ${!orderable ? `<span class="status-badge status-error"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> ${escapeHTML(tr("statusUnavailable"))}</span>` : ""}

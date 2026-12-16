@@ -116,6 +116,7 @@ function mealCardMarkup(meal, restaurant) {
   const safeId = escapeHTML(mealId);
   return `<article class="meal-card" data-meal-card="${safeId}" tabindex="0" role="link" aria-label="${name} · ${restaurantName}">
     <div class="meal-image">
+      ${meal.isSpecial === true ? `<span class="special-meal-badge"><i class="fa-solid fa-star" aria-hidden="true"></i> SPECIAL</span>` : ""}
       <button type="button" class="fav-icon-btn" data-fav-meal="${safeId}" aria-label="Save ${name} to Favorites" aria-pressed="false"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
       <img src="${escapeHTML(imagePath(meal.image))}" alt="${name}" loading="lazy">
     </div>
@@ -206,7 +207,10 @@ async function renderMeal() {
   const available = meal.available !== false && restaurant.orderable !== false;
   document.title = `${meal.name} | FESEKAA`;
   root.innerHTML = `<div class="meal-detail-panel">
-    <img class="standalone-image" src="${escapeHTML(imagePath(meal.image))}" alt="${escapeHTML(meal.name)}">
+    <div class="standalone-meal-image-wrap">
+      <img class="standalone-image" src="${escapeHTML(imagePath(meal.image))}" alt="${escapeHTML(meal.name)}">
+      ${meal.isSpecial === true ? `<span class="special-meal-badge special-meal-badge-detail"><i class="fa-solid fa-star" aria-hidden="true"></i> SPECIAL</span>` : ""}
+    </div>
     <div class="detail-meta"><span class="restaurant-type-tag">${escapeHTML(meal.category || "Meal")}</span><h1>${escapeHTML(meal.name)}</h1>
       <p class="meal-detail-description">${escapeHTML(meal.description || "")}</p>
       <div class="meal-detail-restaurant"><div><strong>${escapeHTML(restaurant.name || "FESEKAA restaurant")}</strong><span>${escapeHTML(restaurant.area || "Alexandria")}</span></div><strong class="meal-detail-price">${money(meal.price)}</strong></div>

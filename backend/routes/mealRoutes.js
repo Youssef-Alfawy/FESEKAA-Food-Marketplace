@@ -103,6 +103,7 @@ router.post("/", requireAuth, requireAdmin, async (req, res, next) => {
       restaurant,
       restaurantId,
       available,
+      isSpecial,
       allergyInfo,
     } = req.body || {};
 
@@ -147,6 +148,7 @@ router.post("/", requireAuth, requireAdmin, async (req, res, next) => {
       image: String(image || "./images/classic_beef_burger.avif").trim(),
       restaurant: restDoc._id,
       available: available !== undefined ? Boolean(available) : true,
+      isSpecial: isSpecial !== undefined ? Boolean(isSpecial) : false,
       allergyInfo: String(allergyInfo || "").trim(),
     });
 
@@ -186,6 +188,7 @@ router.put("/:id", requireAuth, requireAdmin, async (req, res, next) => {
       restaurant,
       restaurantId,
       available,
+      isSpecial,
       allergyInfo,
     } = req.body || {};
 
@@ -221,6 +224,7 @@ router.put("/:id", requireAuth, requireAdmin, async (req, res, next) => {
       meal.restaurant = exists._id;
     }
     if (available !== undefined) meal.available = Boolean(available);
+    if (isSpecial !== undefined) meal.isSpecial = Boolean(isSpecial);
     if (allergyInfo !== undefined) meal.allergyInfo = String(allergyInfo).trim();
 
     await meal.save();

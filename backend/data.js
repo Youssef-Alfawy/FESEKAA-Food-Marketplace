@@ -242,6 +242,12 @@ const RESTAURANTS_DATA = [
 ];
 
 const BASE_MEALS = {
+  "meal-extra-cheese-mix-pastirma-pie": {
+    name: "Extra Cheese Mix and Pastirma Pie",
+    image: "./images/Extra Cheese Mix and Pastirma Pie.jfif",
+    categories: ["Sandwiches"],
+    description: "A freshly baked savory feteer filled with a rich mix of melted cheeses and pastirma.",
+  },
   "meal-classic-beef-burger": {
     name: "Classic Beef Burger",
     image: "./images/classic_beef_burger.avif",
@@ -590,6 +596,7 @@ const MEAL_OFFERS_DATA = [
   // 3m Samir (r-3m-samir)
   { slug: "off-samir-meat-feteer", restaurantSlug: "r-3m-samir", mealKey: "meal-meat-feteer", price: 220, available: true },
   { slug: "off-samir-pastrami-feteer", restaurantSlug: "r-3m-samir", mealKey: "meal-pastrami-feteer", price: 240, available: true },
+  { slug: "off-samir-extra-cheese-mix-pastirma-pie", restaurantSlug: "r-3m-samir", mealKey: "meal-extra-cheese-mix-pastirma-pie", price: 300, available: true, isSpecial: true },
   { slug: "off-samir-shawarma-feteer", restaurantSlug: "r-3m-samir", mealKey: "meal-shawarma-feteer", price: 235, available: true },
   { slug: "off-samir-meshaltet", restaurantSlug: "r-3m-samir", mealKey: "meal-meshaltet", price: 180, available: true },
   { slug: "off-samir-sweet-cho", restaurantSlug: "r-3m-samir", mealKey: "meal-sweet-feteer-cho", price: 195, available: true },

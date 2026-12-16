@@ -55,6 +55,10 @@ const mealSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    isSpecial: {
+      type: Boolean,
+      default: false,
+    },
     allergyInfo: {
       type: String,
       trim: true,

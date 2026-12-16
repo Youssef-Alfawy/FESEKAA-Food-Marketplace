@@ -7288,3 +7288,65 @@ html,body{min-height:100%;}
     @media(max-width:960px){.details-page .main-nav{display:none!important}.details-page .mobile-bottom-nav{position:fixed;z-index:55;inset:auto 0 0;display:flex;justify-content:space-around;gap:4px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-top:1px solid var(--border);background:var(--nav-glass-bg);backdrop-filter:blur(16px);}.details-page .bottom-nav-item{display:grid;gap:4px;justify-items:center;flex:1;padding:5px 2px;border:0;background:transparent;color:var(--text-muted);font-size:.68rem;font-weight:800;text-decoration:none}.details-page .bottom-nav-item i{font-size:1rem;color:var(--brand-text)}.details-page .details-main{margin-bottom:100px}}
     @media(max-width:760px){.details-page .details-meal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.details-page .detail-hero,.details-page .meal-detail-panel{grid-template-columns:1fr;padding:18px}.details-page .detail-logo-wrap{min-height:160px}.details-page .detail-logo-wrap img{height:140px}.details-page .standalone-image{min-height:220px;max-height:300px}}
     @media(max-width:520px){.details-page .details-main{width:calc(100% - 28px);margin-top:22px}.details-page .details-meal-grid{grid-template-columns:1fr}.details-page .meal-card .meal-image{height:220px}.details-page .details-topline{align-items:flex-start}.details-page .meal-card-actions{grid-template-columns:1fr 1fr}.details-page .meal-card-actions .button{font-size:.7rem;padding-inline:6px}}
+
+
+/* Database-driven SPECIAL meal marker */
+.meal-image .special-meal-badge,
+.meal-detail-media .special-meal-badge,
+.standalone-meal-image-wrap .special-meal-badge {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 3;
+}
+.special-meal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: calc(100% - 76px);
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f47721, #d94b0b);
+  color: #fff;
+  box-shadow: 0 5px 16px rgba(125, 49, 8, 0.28);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.075em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.special-meal-badge i { font-size: 0.72rem; }
+.special-meal-badge-inline {
+  position: static;
+  display: inline-flex;
+  vertical-align: middle;
+  margin-inline-start: 5px;
+  padding: 5px 8px;
+  font-size: 0.58rem;
+}
+.standalone-meal-image-wrap {
+  position: sticky;
+  top: 90px;
+  min-width: 0;
+}
+.standalone-meal-image-wrap .standalone-image {
+  position: static;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  .meal-image .special-meal-badge,
+  .meal-detail-media .special-meal-badge,
+  .standalone-meal-image-wrap .special-meal-badge {
+    top: 9px;
+    inset-inline-start: 9px;
+    padding: 6px 9px;
+    font-size: 0.62rem;
+  }
+  .special-meal-badge-inline { font-size: 0.54rem; }
+}

@@ -53,6 +53,7 @@ async function seedDatabase() {
         image: baseMeal.image,
         restaurant: restaurant._id,
         available: Boolean(offer.available),
+        isSpecial: Boolean(offer.isSpecial),
       };
 
       await Meal.findOneAndUpdate(
